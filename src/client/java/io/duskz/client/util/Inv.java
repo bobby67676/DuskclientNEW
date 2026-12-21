@@ -151,7 +151,7 @@ public final class Inv {
 		if (player == null || player.currentScreenHandler == null || Mc.mc() == null || Mc.mc().interactionManager == null) {
 			return;
 		}
-		Mc.mc().interactionManager.onSlotClick(player.currentScreenHandler.syncId, screenSlot, 0, SlotActionType.PICKUP, player);
+		Mc.mc().interactionManager.clickSlot(player.currentScreenHandler.syncId, screenSlot, 0, SlotActionType.PICKUP, player);
 	}
 
 	/** Swaps two screen-handler slots using the cursor. Cursor must be empty. */

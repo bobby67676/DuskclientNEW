@@ -38,7 +38,7 @@ public class ArrayListModule extends Module {
 		long now = System.currentTimeMillis();
 		List<Module> enabled = new ArrayList<>();
 		for (Module m : io.duskz.client.core.ModuleManager.getInstance().getModules()) {
-			if (m.isEnabled() && !(m instanceof ClickGuiModuleMarker)) {
+			if (m.isEnabled() && !(m instanceof io.duskz.client.module.misc.ClickGuiModule)) {
 				enabled.add(m);
 			}
 		}

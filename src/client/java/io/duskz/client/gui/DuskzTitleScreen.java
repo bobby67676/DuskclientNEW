@@ -257,7 +257,7 @@ public class DuskzTitleScreen extends Screen {
 			}
 			com.mojang.authlib.GameProfile profile = new com.mojang.authlib.GameProfile(
 				client.getSession().getUuidOrNull(), client.getSession().getUsername());
-			var textures = client.getSkinProvider().getPlayerSkinTextures(profile);
+			var textures = client.getSkinProvider().supplySkinTextures(profile, true).get();
 			if (textures != null && textures.texture() != null) {
 				this.skinTexture = textures.texture();
 				return this.skinTexture;

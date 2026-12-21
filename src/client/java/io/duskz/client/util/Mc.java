@@ -6,7 +6,7 @@ import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.Entity;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.text.Text;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
@@ -67,7 +67,7 @@ public final class Mc {
 		}
 		float v = MathHelper.clamp(volume, 0.0f, 2.0f);
 		float p = MathHelper.clamp(pitch, 0.1f, 3.0f);
-		client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, p, v));
+		client.getSoundManager().play(PositionedSoundInstance.ui(SoundEvents.UI_BUTTON_CLICK, p));
 	}
 
 	/** Minecraft yaw (degrees) needed to look from {@code from} toward {@code to}. */
