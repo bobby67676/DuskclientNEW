@@ -23,9 +23,29 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build with Gradle
-        run: ./gradlew build --stacktrace
+        run: |
+          set +e
+          ./gradlew build --stacktrace 2>&1 | tee build-output.txt
+          status=${PIPESTATUS[0]}
+          if [ $status -ne 0 ]; then
+            mkdir -p docs
+            {
+              echo "# CI build errors (run $GITHUB_RUN_ID, $(date -u +%FT%TZ))"
+              echo '## error lines'
+              grep -E "error:|FAILED|What went wrong|Could not|Exception|Caused by" build-output.txt | head -250
+              echo '## tail'
+              tail -120 build-output.txt
+            } > docs/ci-errors.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/ci-errors.txt
+            git commit -m "ci: record build errors [skip ci]" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}" || true
+          fi
+          exit $status
 
       - name: Upload mod JAR
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: duskz-client
