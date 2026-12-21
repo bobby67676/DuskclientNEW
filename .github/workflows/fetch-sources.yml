@@ -6,6 +6,9 @@ name: fetch-sources
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/fetch-sources.yml"
 
 permissions:
   contents: write
