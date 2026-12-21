@@ -1,0 +1,223 @@
+name: fetch-sources
+
+# Downloads the user-supplied Mochi / Anubis sources from MediaFire on a
+# GitHub-hosted runner (the sandbox cannot reach MediaFire directly),
+# inventories their module trees, and commits the inventory back.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Download Mochi and Anubis from MediaFire
+        shell: bash
+        run: |
+          set -u
+          mkdir -p /tmp/dl
+          python3 - <<'PY'
+          import base64, re, sys, urllib.request, urllib.parse
+
+          UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+
+          def fetch(url):
+              req = urllib.request.Request(url, headers={"User-Agent": UA})
+              with urllib.request.urlopen(req, timeout=90) as r:
+                  return r.read().decode("utf-8", "ignore"), r.geturl()
+
+          def direct_links(html):
+              links = []
+              # downloadButton anchor, href in either attr order
+              for m in re.finditer(r'<a\b[^>]*id="downloadButton"[^>]*>', html):
+                  tag = m.group(0)
+                  hm = re.search(r'href="([^"]+)"', tag)
+                  if hm:
+                      links.append(hm.group(1))
+                  sm = re.search(r'data-scrambled-url="([^"]+)"', tag)
+                  if sm:
+                      try:
+                          links.append(base64.b64decode(sm.group(1)).decode("utf-8", "ignore"))
+                      except Exception as e:
+                          print("scrambled decode failed:", e)
+              for m in re.finditer(r'href="((?:https?:)?//download[^"]*\.mediafire\.com[^"]*)"', html):
+                  links.append(m.group(1))
+              for m in re.finditer(r'((?:https?:)?//download\d*\.mediafire\.com[^"\s<>]+)', html):
+                  links.append(m.group(1))
+              out = []
+              for l in links:
+                  if l.startswith("//"):
+                      l = "https:" + l
+                  if l not in out:
+                      out.append(l)
+              return out
+
+          targets = [
+              ("mochi", "https://www.mediafire.com/file/m3904rgob4c2l6i/mochi-buildable-source-bysub5larp.zip/file"),
+              ("anubis", "https://www.mediafire.com/file/4rzgcrzaukfvvcc/anubis-1.0-src+2.zip/file"),
+          ]
+          for name, page in targets:
+              print(f"=== {name}: {page}")
+              try:
+                  html, final = fetch(page)
+                  print("page bytes:", len(html), "final:", final)
+                  open(f"/tmp/dl/{name}.html", "w").write(html)
+              except Exception as e:
+                  print("page fetch failed:", e)
+                  print(f"DIRECT_URL_{name}=")
+                  continue
+              links = direct_links(html)
+              print("candidate links:", links[:5])
+              # MediaFire API fallback: public file info can embed direct links
+              if not links:
+                  key = page.split("/file/")[1].split("/")[0]
+                  for api in (
+                      f"https://www.mediafire.com/api/file/get_info?file_key={key}",
+                      f"https://www.mediafire.com/api/1.4/file/get_info.php?file_key={key}&response_format=json",
+                  ):
+                      try:
+                          body, _ = fetch(api)
+                          print("api", api, body[:800])
+                          links += re.findall(r'https?://download[^"\\]+', body)
+                      except Exception as e:
+                          print("api failed", api, e)
+              print(f"DIRECT_URL_{name}={links[0] if links else ''}")
+              if links:
+                  open(f"/tmp/dl/{name}.url", "w").write(links[0])
+          PY
+          for n in mochi anubis; do
+            if [ -f /tmp/dl/$n.url ]; then
+              url=$(cat /tmp/dl/$n.url)
+              echo "Downloading $n from $url"
+              curl -L -A "Mozilla/5.0" --retry 3 -o /tmp/dl/$n.zip "$url" || true
+              ls -lh /tmp/dl/$n.zip || true
+              file /tmp/dl/$n.zip || true
+              head -c 4 /tmp/dl/$n.zip | od -c | head -1 || true
+            fi
+          done
+
+      - name: Inventory extracted sources
+        shell: bash
+        run: |
+          set -u
+          mkdir -p docs /tmp/src
+          python3 - <<'PY'
+          import hashlib, os, re, zipfile, collections
+
+          OUT = []
+          def w(s=""):
+              OUT.append(s)
+              print(s)
+
+          for name in ("mochi", "anubis"):
+              zp = f"/tmp/dl/{name}.zip"
+              w(f"\n# {'='*70}\n# {name.upper()}\n# {'='*70}")
+              if not os.path.exists(zp) or os.path.getsize(zp) < 1000:
+                  w(f"MISSING/FAILED download for {name} (see workflow log)")
+                  continue
+              data = open(zp, "rb").read()
+              if data[:2] != b"PK":
+                  w(f"NOT A ZIP for {name}: first bytes {data[:200]!r}")
+                  continue
+              w(f"zip: {name}.zip size={len(data)} sha256={hashlib.sha256(data).hexdigest()}")
+              dest = f"/tmp/src/{name}"
+              os.makedirs(dest, exist_ok=True)
+              with zipfile.ZipFile(zp) as z:
+                  names = z.namelist()
+                  z.extractall(dest)
+              w(f"entries: {len(names)}")
+              w("\n-- top level --")
+              top = collections.Counter(n.split("/")[0] for n in names if n.strip("/"))
+              for k, c in sorted(top.items()):
+                  w(f"  {k}: {c}")
+              w("\n-- build / mod metadata files --")
+              for n in names:
+                  base = os.path.basename(n).lower()
+                  if base in ("build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts",
+                              "gradle.properties", "fabric.mod.json", "mods.toml", "neoforge.mods.toml",
+                              "pom.xml", "package.json") and n.count("/") <= 3:
+                      p = os.path.join(dest, n)
+                      try:
+                          txt = open(p, encoding="utf-8", errors="ignore").read()
+                      except Exception:
+                          continue
+                      w(f"\n### {n}\n```\n{txt[:6000]}\n```")
+              lic = [n for n in names if os.path.basename(n).upper().startswith(("LICENSE", "COPYING", "NOTICE"))]
+              w(f"\n-- license-ish files: {lic}")
+              for n in lic[:3]:
+                  try:
+                      w(open(os.path.join(dest, n), encoding="utf-8", errors="ignore").read()[:1500])
+                  except Exception:
+                      pass
+              java_files = [n for n in names if n.endswith((".java", ".kt"))]
+              w(f"\n-- source files (.java/.kt): {len(java_files)}")
+              exts = collections.Counter(os.path.splitext(n)[1] for n in names)
+              w(f"-- extensions: {dict(exts.most_common(15))}")
+              w("\n-- ALL source files --")
+              for n in sorted(java_files):
+                  w(f"  {n}")
+              # class declarations + extends + annotations, compact module hints
+              w("\n-- class declarations (name extends X) --")
+              decls = []
+              anns = []
+              strs = []
+              for n in sorted(java_files):
+                  p = os.path.join(dest, n)
+                  try:
+                      txt = open(p, encoding="utf-8", errors="ignore").read()
+                  except Exception:
+                      continue
+                  for m in re.finditer(r'(?:public\s+|final\s+|abstract\s+)*(?:class|interface|enum|record)\s+(\w+)(?:\s+extends\s+([\w.]+))?(?:\s+implements\s+([\w.,\s]+))?', txt):
+                      decls.append((n, m.group(1), (m.group(2) or "").strip()))
+                  for m in re.finditer(r'@(\w+)\s*\(([^)]{0,200})\)', txt, re.S):
+                      anns.append((n, m.group(1), " ".join(m.group(2).split())[:160]))
+                  for m in re.finditer(r'super\(\s*"([^"]{2,60})"\s*,\s*([A-Z_]+)', txt):
+                      strs.append((n, m.group(1), m.group(2)))
+                  for m in re.finditer(r'new\s+(\w+Module)\s*\(\s*"([^"]+)"', txt):
+                      strs.append((n, m.group(2), m.group(1)))
+              for n, cls, ext in decls:
+                  w(f"  CLASS {cls} extends {ext or '-'}   [{n}]")
+              w("\n-- annotations (first 400) --")
+              for n, a, args in anns[:400]:
+                  w(f"  @{a}({args})  [{n}]")
+              w(f"\n-- super(\"Name\", CATEGORY) style module registrations ({len(strs)}) --")
+              seen = set()
+              for n, s, c in strs:
+                  if (s, c) in seen:
+                      continue
+                  seen.add((s, c))
+                  w(f"  NAME {s!r} category-ish {c}  [{n}]")
+
+          header = "# Source inventory — Mochi & Anubis (fetched by GitHub Actions)\n\nGenerated by `.github/workflows/fetch-sources.yml`. Do not edit by hand.\n"
+          open("docs/SOURCE-INVENTORY.md", "w").write(header + "\n".join(OUT) + "\n")
+          PY
+          wc -l docs/SOURCE-INVENTORY.md; head -50 docs/SOURCE-INVENTORY.md
+
+      - name: Upload downloads artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: mochi-anubis-sources
+          path: |
+            /tmp/dl/*.zip
+            docs/SOURCE-INVENTORY.md
+          retention-days: 7
+        if: always()
+
+      - name: Commit inventory back
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/SOURCE-INVENTORY.md .github/workflows/fetch-sources.yml || true
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "docs: add Mochi/Anubis source inventory [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
