@@ -19,7 +19,11 @@ public abstract class TitleScreenMixin {
 			return;
 		}
 		duskz$replaced = true;
-		MinecraftClient.getInstance().setScreen(new DuskzTitleScreen());
-		ci.cancel();
+		try {
+			MinecraftClient.getInstance().setScreen(new DuskzTitleScreen());
+			ci.cancel();
+		} catch (Throwable ignored) {
+			// Fall back to the vanilla title screen.
+		}
 	}
 }

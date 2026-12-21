@@ -12,7 +12,7 @@
 		"InputAccessor",
 		"LivingEntityAccessor",
 		"LivingEntitySwingMixin",
-		"MinecraftClientAccessor",
+		"InteractionManagerAccessor",
 		"MinecraftClientMixin",
 		"ClientWorldAccessor",
 		"ClientWorldPropertiesAccessor",
@@ -24,6 +24,6 @@
 		"MouseMixin"
 	],
 	"injectors": {
-		"defaultRequire": 1
+		"defaultRequire": 0
 	}
 }

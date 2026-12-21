@@ -36,7 +36,8 @@ public final class DuskzClient implements ClientModInitializer {
 		this.initialized = true;
 
 		ModuleManager manager = ModuleManager.create();
-		manager.register(
+		try {
+			manager.register(
 			// Combat
 			new AimAssistModule(), new TriggerBotModule(), new AutoCrystalModule(),
 			new AutoHitCrystalModule(), new AutoWebModule(), new AutoAnchorModule(),
@@ -78,7 +79,10 @@ public final class DuskzClient implements ClientModInitializer {
 			new CapesModule(), new KeyChargeModule(), new ClickSimulationModule(),
 			new AutoReconnectModule(), new MouseTweaksModule(), new NickModule(),
 			new SelfDestructModule()
-		);
+			);
+		} catch (Throwable e) {
+			LOGGER.error("Module registration failed; continuing with partial module set", e);
+		}
 
 		// Sensible first-run defaults (a saved config overrides these).
 		for (Class<? extends Module> type : HUD_DEFAULTS) {
@@ -88,9 +92,14 @@ public final class DuskzClient implements ClientModInitializer {
 			}
 		}
 
-		manager.getConfig().init();
+		try {
+			manager.getConfig().init();
+		} catch (Throwable e) {
+			LOGGER.error("Config init failed", e);
+		}
 
-		HudElementRegistry.addLast(Identifier.of(MOD_ID, "hud"), (context, tickCounter) -> {
+		try {
+			HudElementRegistry.addLast(Identifier.of(MOD_ID, "hud"), (context, tickCounter) -> {
 			if (manager.isLoading()) {
 				return;
 			}
@@ -109,6 +118,9 @@ public final class DuskzClient implements ClientModInitializer {
 				LOGGER.error("Notification render error", e);
 			}
 		});
+		} catch (Throwable e) {
+			LOGGER.error("HUD registration failed", e);
+		}
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			try {
@@ -126,7 +138,11 @@ public final class DuskzClient implements ClientModInitializer {
 			}
 		});
 
-		DuskzCommands.register();
+		try {
+			DuskzCommands.register();
+		} catch (Throwable e) {
+			LOGGER.error("Command registration failed", e);
+		}
 
 		LOGGER.info("{} v{} loaded ({} modules)", NAME, VERSION, manager.getModules().size());
 	}
