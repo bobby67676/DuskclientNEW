@@ -1,255 +1,605 @@
-# CI build errors (run 50784499874, 2026-12-21T10:53:57Z)
+# CI build errors (run 50785130549, 2026-12-21T10:58:16Z)
 ## error lines
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:6: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:6: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:13: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:14: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:15: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:541: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:715: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:731: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:761: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:826: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzCustomizeScreen.java:6: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzCustomizeScreen.java:115: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:8: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:12: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:287: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/Module.java:31: error: variable holdBind is already defined in class Module
+	private boolean holdBind;
+	                ^
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Mc.java:9: error: cannot find symbol
+import net.minecraft.client.sound.SimpleSoundInstance;
+                                 ^
+  symbol:   class SimpleSoundInstance
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:5: error: cannot find symbol
+import net.minecraft.entity.projectile.thrown.ThrownEnderpearlEntity;
+                                             ^
+  symbol:   class ThrownEnderpearlEntity
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:7: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:10: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/RightClickShieldModule.java:4: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/AutoPotModule.java:4: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ElytraSwapModule.java:3: error: cannot find symbol
+import net.minecraft.entity.projectile.thrown.ThrownEnderpearlEntity;
+                                             ^
+  symbol:   class ThrownEnderpearlEntity
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:3: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:7: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:8: error: cannot find symbol
+import net.minecraft.client.network.ConnectScreen;
+                                   ^
+  symbol:   class ConnectScreen
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlineEspModule.java:9: error: cannot find symbol
+import net.minecraft.entity.passive.AmbientEntity;
+                                   ^
+  symbol:   class AmbientEntity
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/InGameOverlayRendererMixin.java:5: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/HandledScreenMixin.java:6: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/HandledScreenMixin.java:24: error: cannot find symbol
+import net.minecraft.client.render.InGameOverlayRenderer;
+                                  ^
+  symbol:   class InGameOverlayRenderer
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/InGameOverlayRendererMixin.java:15: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:84: error: incompatible types: Class<?> cannot be converted to Class<? extends Module>
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:93: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Proj.java:48: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Proj.java:61: error: getFov(Camera,float,boolean) has private access in GameRenderer
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Mc.java:70: error: no suitable constructor found for PositionedSoundInstance(Reference<SoundEvent>,SoundCategory,float,float)
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:101: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:108: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:116: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:875: error: close() in ClickGuiScreen cannot override close() in Screen
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:141: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:230: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:256: error: cannot find symbol
+@Mixin(InGameOverlayRenderer.class)
+       ^
+  symbol: class InGameOverlayRenderer
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:134: error: generic array creation
+	private static final Class<? extends Module>[] HUD_DEFAULTS = {
+	                                                              ^
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Proj.java:68: error: getFov(Camera,float,boolean) has private access in GameRenderer
+		float fov = Mc.mc().gameRenderer.getFov(camera, 1.0f, true);
+		                                ^
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Mc.java:70: error: cannot find symbol
+		client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, p, v));
+		                              ^
+  symbol:   variable SimpleSoundInstance
+--
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:142: error: cannot find symbol
+		return stack.getDestroySpeed(state);
+		            ^
+  symbol:   method getDestroySpeed(BlockState)
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:99: error: cannot find symbol
+		context.blit(bg,
+		       ^
+  symbol:   method blit(Identifier,int,int,int,int,float,float,float,float)
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:245: error: cannot find symbol
+		context.blit(tex, x, y, x + w, y + h, u / 64.0f, (u + w / 7) / 64.0f, v / 64.0f, (v + h / 7) / 64.0f);
+		       ^
+  symbol:   method blit(Identifier,int,int,int,int,float,float,float,float)
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:258: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:317: error: cannot find symbol
+			var profile = client.getSession().getProfile();
+			                                 ^
+  symbol:   method getProfile()
+--
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:317: error: GameOptionsScreen is abstract; cannot be instantiated
+			case 4 -> client.setScreen(new GameOptionsScreen(this, client.options));
+			                           ^
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoHitCrystalModule.java:101: error: cannot find symbol
+						double d = c.getPos().squaredDistanceTo(this.basePos == null ? player.getPos() : Vec3d.ofCenter(this.basePos));
+						            ^
+  symbol:   method getPos()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoHitCrystalModule.java:101: error: cannot find symbol
+						double d = c.getPos().squaredDistanceTo(this.basePos == null ? player.getPos() : Vec3d.ofCenter(this.basePos));
+						                                                                     ^
+  symbol:   method getPos()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/DiveBombModule.java:39: error: cannot find symbol
+			&& !player.isFallFlying();
+			          ^
+  symbol:   method isFallFlying()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/HitFxModule.java:63: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/HitFxModule.java:70: error: no suitable method found for addParticle(DustParticleEffect,double,double,double,double,double,double)
+		Vec3d center = target.getPos().add(0, target.getBoundingBox().getLengthY() * 0.6, 0);
+		                     ^
+  symbol:   method getPos()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoMaceModule.java:95: error: cannot find symbol
+			if (d <= this.aimRange.getValue() && e.getPos().y < player.getPos().y && d < bestD) {
+			                                      ^
+  symbol:   method getPos()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoMaceModule.java:95: error: cannot find symbol
+			if (d <= this.aimRange.getValue() && e.getPos().y < player.getPos().y && d < bestD) {
+			                                                          ^
+  symbol:   method getPos()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/InstaCartModule.java:87: error: cannot find symbol
+		double dist = player.getPos().distanceTo(Vec3d.ofCenter(this.cartPos));
+		                    ^
+  symbol:   method getPos()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:53: error: cannot find symbol
+				if (e instanceof ThrownEnderpearlEntity pearl && pearl.getOwner() != player
+				                 ^
+  symbol:   class ThrownEnderpearlEntity
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:69: error: cannot find symbol
+		Vec3d target = this.tracked.getPos();
+		                           ^
+  symbol:   method getPos()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:76: error: cannot find symbol
+			player.setYaw(player.getYaw() + Mc.angleDiff(player.getYaw(), yaw) * k);
+			                                  ^
+  symbol:   method angleDiff(float,float)
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoCrystalModule.java:60: error: cannot find symbol
+			EndCrystalEntity crystal = nearestCrystal(enemy.getPos(), this.breakRange.floatValue());
+			                                               ^
+  symbol:   method getPos()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoCrystalModule.java:62: error: cannot find symbol
+				&& crystal.getPos().distanceTo(player.getPos()) >= this.minSelfDamageDist.getValue()) {
+				          ^
+  symbol:   method getPos()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoCrystalModule.java:62: error: cannot find symbol
+				&& crystal.getPos().distanceTo(player.getPos()) >= this.minSelfDamageDist.getValue()) {
+				                                     ^
+  symbol:   method getPos()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoCrystalModule.java:132: error: cannot find symbol
+				double d = crystal.getPos().squaredDistanceTo(around);
+				                  ^
+  symbol:   method getPos()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/SpearReachModule.java:89: error: cannot find symbol
+			Vec3d to = e.getPos().add(0, e.getBoundingBox().getLengthY() / 2.0, 0).subtract(player.getEyePos());
+			            ^
+  symbol:   method getPos()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoAnchorModule.java:123: error: cannot find symbol
+				double dist = Vec3d.ofCenter(this.anchorPos).distanceTo(enemy.getPos());
+				                                                             ^
+  symbol:   method getPos()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoAnchorModule.java:124: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:51: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:68: error: cannot find symbol
+				double selfDist = Vec3d.ofCenter(this.anchorPos).distanceTo(player.getPos());
+				                                                                  ^
+  symbol:   method getPos()
+--
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:50: error: cannot find symbol
+			if (e instanceof ThrownEnderpearlEntity pearl && pearl.getOwner() == player) {
+			                 ^
+  symbol:   class ThrownEnderpearlEntity
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/TriggerBotModule.java:117: error: cannot find symbol
+	private static final ItemStack[] AXE_HINT = {new ItemStack(Items.IRON_AXE)};
+	                                                           ^
+  symbol:   variable Items
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoDrainModule.java:58: error: cannot find symbol
+			player.setYaw(player.getYaw() + Mc.angleDiff(player.getYaw(), yaw) * k);
+			                                  ^
+  symbol:   method angleDiff(float,float)
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoDrainModule.java:80: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/RightClickShieldModule.java:63: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/AutoPotModule.java:51: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ElytraSwapModule.java:38: error: cannot find symbol
+					if (!match || fluid.getLevel() != 0 && !fluid.isSource()) {
+					                                             ^
+  symbol:   method isSource()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ElytraSwapModule.java:39: error: cannot find symbol
+				if (eq != null && eq.getSlot() == EquipmentSlot.CHEST) {
+				                    ^
+  symbol:   method getSlot()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/AutoRespawnModule.java:32: error: cannot find symbol
+				Mc.mc().getNetworkHandler().sendPacket(new ClientCommandC2SPacket(ClientCommandC2SPacket.Mode.PERFORM_RESPAWN));
+				                                                                                             ^
+  symbol:   variable PERFORM_RESPAWN
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ReBuffNotifierModule.java:58: error: cannot find symbol
+				SoundEvents.NOTE_BLOCK_PLING, this.volume.floatValue()));
+				           ^
+  symbol:   variable NOTE_BLOCK_PLING
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:57: error: cannot find symbol
+				ServerAddress address = ServerAddress.parse(this.lastServer.address);
+				^
+  symbol:   class ServerAddress
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:57: error: cannot find symbol
+				ServerAddress address = ServerAddress.parse(this.lastServer.address);
+				                        ^
+  symbol:   variable ServerAddress
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:58: error: cannot find symbol
+				ConnectScreen.connect(Mc.mc().currentScreen, Mc.mc(), address, this.lastServer, false, null);
+				^
+  symbol:   variable ConnectScreen
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/ChestStealerModule.java:43: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoMendModule.java:34: error: incompatible types: Entry<RegistryEntry<Enchantment>> cannot be converted to RegistryEntry<Enchantment>
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/KeyChargeModule.java:20: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:41: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:43: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:80: error: cannot find symbol
+				handler.clickSlot(i, 0, SlotActionType.QUICK_MOVE, player);
+				       ^
+  symbol:   method clickSlot(int,int,SlotActionType,ClientPlayerEntity)
+--
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:78: error: cannot find symbol
+				handler.clickSlot(screenSlot, 1, SlotActionType.THROW, player);
+				       ^
+  symbol:   method clickSlot(int,int,SlotActionType,ClientPlayerEntity)
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/TracersModule.java:44: error: cannot find symbol
+			Proj.Projected proj = Proj.project(p.getPos().add(0, p.getBoundingBox().getLengthY() / 2.0, 0));
+			                                    ^
+  symbol:   method getPos()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/TargetHudModule.java:45: error: cannot find symbol
+		String name = target instanceof PlayerEntity p ? p.getGameProfile().getName() : target.getName().getString();
+		                                                                   ^
+  symbol:   method getName()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/FreecamModule.java:46: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/ZoomModule.java:19: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:31: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:38: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:39: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:41: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:42: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:44: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:45: error: cannot find symbol
+		this.anchor = player.getPos();
+		                    ^
+  symbol:   method getPos()
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlineEspModule.java:56: error: cannot find symbol
+			boolean passive = e instanceof AnimalEntity || e instanceof AmbientEntity;
+			                                                            ^
+  symbol:   class AmbientEntity
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlinesModule.java:86: error: cannot find symbol
+			int top = Render2D.lerpColor(c1, c2, 0.0f);
+			          ^
+  symbol:   variable Render2D
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlinesModule.java:87: error: cannot find symbol
+			int bottom = Render2D.lerpColor(c1, c2, 1.0f);
+			             ^
+  symbol:   variable Render2D
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlinesModule.java:112: error: cannot find symbol
+		context.fill(x1, y1, x1 + 1, y2, Render2D.lerpColor(top, bottom, 0.5f));
+		                                 ^
+  symbol:   variable Render2D
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlinesModule.java:113: error: cannot find symbol
+		context.fill(x2 - 1, y1, x2, y2, Render2D.lerpColor(top, bottom, 0.5f));
+		                                 ^
+  symbol:   variable Render2D
+--
 /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/ESPModule.java:107: error: cannot find symbol
-> Task :compileClientJava FAILED
-* What went wrong:
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:6: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:6: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:13: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:14: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:15: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:541: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:715: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:731: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:761: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:826: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzCustomizeScreen.java:6: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzCustomizeScreen.java:115: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:8: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:12: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:287: error: cannot find symbol
+					drawMarker(context, e.getPos(), 0xFFFFFFFF, item.getStack().getCount() > 1 ? String.valueOf(item.getStack().getCount()) : null);
+					                     ^
+  symbol:   method getPos()
+--
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/ESPModule.java:113: error: cannot find symbol
+				if (client.player.getPos().squaredDistanceTo(pos.toCenterPos()) > maxDist * maxDist) {
+				                 ^
+  symbol:   method getPos()
+--
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/ArrayListModule.java:41: error: cannot find symbol
+			if (m.isEnabled() && !(m instanceof ClickGuiModuleMarker)) {
+			                                    ^
+  symbol:   class ClickGuiModuleMarker
+--
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/NametagsModule.java:55: error: cannot find symbol
+			String name = isPlayer ? ((PlayerEntity) e).getGameProfile().getName() : e.getName().getString();
+			                                                            ^
+  symbol:   method getName()
+--
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/movement/SpeedModule.java:36: error: cannot find symbol
+		if (player.isSneaking() || player.isFallFlying() || player.isTouchingWater() || player.isInLava()) {
+		                                 ^
+  symbol:   method isFallFlying()
+--
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/movement/MoveFixModule.java:20: error: method isActive in class SilentRot cannot be applied to given types;
+		if (Mc.player() == null || !SilentRot.isActive()) {
+		                                     ^
+  required: long
+--
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/movement/MoveFixModule.java:23: error: cannot find symbol
+		float diff = SilentRot.getYaw() - Mc.player().getYaw();
+		                      ^
+  symbol:   method getYaw()
+--
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/movement/ElytraFlyModule.java:22: error: cannot find symbol
+		if (player == null || !player.isFallFlying()) {
+		                             ^
+  symbol:   method isFallFlying()
+--
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/movement/NoJumpDelayModule.java:24: error: jumpingCooldown has private access in LivingEntity
+		player.jumpingCooldown = 0;
+		      ^
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/HandledScreenMixin.java:46: error: cannot find symbol
+			handler.clickSlot(slot.id, 0, SlotActionType.PICKUP, client.player);
+			       ^
+  symbol:   method clickSlot(int,int,SlotActionType,ClientPlayerEntity)
+--
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/HandledScreenMixin.java:53: error: cannot find symbol
+			handler.clickSlot(slot.id, 0, SlotActionType.PICKUP, client.player);
+			       ^
+  symbol:   method clickSlot(int,int,SlotActionType,ClientPlayerEntity)
+--
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/Module.java:31: error: variable holdBind is already defined in class Module
+  	private boolean holdBind;
+  	                ^
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Mc.java:9: error: cannot find symbol
+  import net.minecraft.client.sound.SimpleSoundInstance;
+                                   ^
+    symbol:   class SimpleSoundInstance
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:5: error: cannot find symbol
+  import net.minecraft.entity.projectile.thrown.ThrownEnderpearlEntity;
+                                               ^
+    symbol:   class ThrownEnderpearlEntity
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:7: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:10: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/RightClickShieldModule.java:4: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/AutoPotModule.java:4: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ElytraSwapModule.java:3: error: cannot find symbol
+  import net.minecraft.entity.projectile.thrown.ThrownEnderpearlEntity;
+                                               ^
+    symbol:   class ThrownEnderpearlEntity
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:3: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:7: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:8: error: cannot find symbol
+  import net.minecraft.client.network.ConnectScreen;
+                                     ^
+    symbol:   class ConnectScreen
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlineEspModule.java:9: error: cannot find symbol
+  import net.minecraft.entity.passive.AmbientEntity;
+                                     ^
+    symbol:   class AmbientEntity
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/InGameOverlayRendererMixin.java:5: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/HandledScreenMixin.java:6: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/HandledScreenMixin.java:24: error: cannot find symbol
+  import net.minecraft.client.render.InGameOverlayRenderer;
+                                    ^
+    symbol:   class InGameOverlayRenderer
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/InGameOverlayRendererMixin.java:15: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:84: error: incompatible types: Class<?> cannot be converted to Class<? extends Module>
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:93: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Proj.java:48: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Proj.java:61: error: getFov(Camera,float,boolean) has private access in GameRenderer
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Mc.java:70: error: no suitable constructor found for PositionedSoundInstance(Reference<SoundEvent>,SoundCategory,float,float)
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:101: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:108: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:116: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:875: error: close() in ClickGuiScreen cannot override close() in Screen
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:141: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:230: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:256: error: cannot find symbol
+  @Mixin(InGameOverlayRenderer.class)
+         ^
+    symbol: class InGameOverlayRenderer
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:134: error: generic array creation
+  	private static final Class<? extends Module>[] HUD_DEFAULTS = {
+  	                                                              ^
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Proj.java:68: error: getFov(Camera,float,boolean) has private access in GameRenderer
+  		float fov = Mc.mc().gameRenderer.getFov(camera, 1.0f, true);
+  		                                ^
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Mc.java:70: error: cannot find symbol
+  		client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, p, v));
+  		                              ^
+    symbol:   variable SimpleSoundInstance
+--
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:142: error: cannot find symbol
+  		return stack.getDestroySpeed(state);
+  		            ^
+    symbol:   method getDestroySpeed(BlockState)
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:99: error: cannot find symbol
+  		context.blit(bg,
+  		       ^
+    symbol:   method blit(Identifier,int,int,int,int,float,float,float,float)
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:245: error: cannot find symbol
+  		context.blit(tex, x, y, x + w, y + h, u / 64.0f, (u + w / 7) / 64.0f, v / 64.0f, (v + h / 7) / 64.0f);
+  		       ^
+    symbol:   method blit(Identifier,int,int,int,int,float,float,float,float)
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:258: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:317: error: cannot find symbol
+  			var profile = client.getSession().getProfile();
+  			                                 ^
+    symbol:   method getProfile()
+--
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:317: error: GameOptionsScreen is abstract; cannot be instantiated
+  			case 4 -> client.setScreen(new GameOptionsScreen(this, client.options));
+  			                           ^
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoHitCrystalModule.java:101: error: cannot find symbol
+  						double d = c.getPos().squaredDistanceTo(this.basePos == null ? player.getPos() : Vec3d.ofCenter(this.basePos));
+  						            ^
+    symbol:   method getPos()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoHitCrystalModule.java:101: error: cannot find symbol
+  						double d = c.getPos().squaredDistanceTo(this.basePos == null ? player.getPos() : Vec3d.ofCenter(this.basePos));
+  						                                                                     ^
+    symbol:   method getPos()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/DiveBombModule.java:39: error: cannot find symbol
+  			&& !player.isFallFlying();
+  			          ^
+    symbol:   method isFallFlying()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/HitFxModule.java:63: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/HitFxModule.java:70: error: no suitable method found for addParticle(DustParticleEffect,double,double,double,double,double,double)
+  		Vec3d center = target.getPos().add(0, target.getBoundingBox().getLengthY() * 0.6, 0);
+  		                     ^
+    symbol:   method getPos()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoMaceModule.java:95: error: cannot find symbol
+  			if (d <= this.aimRange.getValue() && e.getPos().y < player.getPos().y && d < bestD) {
+  			                                      ^
+    symbol:   method getPos()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoMaceModule.java:95: error: cannot find symbol
+  			if (d <= this.aimRange.getValue() && e.getPos().y < player.getPos().y && d < bestD) {
+  			                                                          ^
+    symbol:   method getPos()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/InstaCartModule.java:87: error: cannot find symbol
+  		double dist = player.getPos().distanceTo(Vec3d.ofCenter(this.cartPos));
+  		                    ^
+    symbol:   method getPos()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:53: error: cannot find symbol
+  				if (e instanceof ThrownEnderpearlEntity pearl && pearl.getOwner() != player
+  				                 ^
+    symbol:   class ThrownEnderpearlEntity
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:69: error: cannot find symbol
+  		Vec3d target = this.tracked.getPos();
+  		                           ^
+    symbol:   method getPos()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:76: error: cannot find symbol
+  			player.setYaw(player.getYaw() + Mc.angleDiff(player.getYaw(), yaw) * k);
+  			                                  ^
+    symbol:   method angleDiff(float,float)
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoCrystalModule.java:60: error: cannot find symbol
+  			EndCrystalEntity crystal = nearestCrystal(enemy.getPos(), this.breakRange.floatValue());
+  			                                               ^
+    symbol:   method getPos()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoCrystalModule.java:62: error: cannot find symbol
+  				&& crystal.getPos().distanceTo(player.getPos()) >= this.minSelfDamageDist.getValue()) {
+  				          ^
+    symbol:   method getPos()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoCrystalModule.java:62: error: cannot find symbol
+  				&& crystal.getPos().distanceTo(player.getPos()) >= this.minSelfDamageDist.getValue()) {
+  				                                     ^
+    symbol:   method getPos()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoCrystalModule.java:132: error: cannot find symbol
+  				double d = crystal.getPos().squaredDistanceTo(around);
+  				                  ^
+    symbol:   method getPos()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/SpearReachModule.java:89: error: cannot find symbol
+  			Vec3d to = e.getPos().add(0, e.getBoundingBox().getLengthY() / 2.0, 0).subtract(player.getEyePos());
+  			            ^
+    symbol:   method getPos()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoAnchorModule.java:123: error: cannot find symbol
+  				double dist = Vec3d.ofCenter(this.anchorPos).distanceTo(enemy.getPos());
+  				                                                             ^
+    symbol:   method getPos()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoAnchorModule.java:124: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:51: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:68: error: cannot find symbol
+  				double selfDist = Vec3d.ofCenter(this.anchorPos).distanceTo(player.getPos());
+  				                                                                  ^
+    symbol:   method getPos()
+--
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:50: error: cannot find symbol
+  			if (e instanceof ThrownEnderpearlEntity pearl && pearl.getOwner() == player) {
+  			                 ^
+    symbol:   class ThrownEnderpearlEntity
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/TriggerBotModule.java:117: error: cannot find symbol
+  	private static final ItemStack[] AXE_HINT = {new ItemStack(Items.IRON_AXE)};
+  	                                                           ^
+    symbol:   variable Items
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoDrainModule.java:58: error: cannot find symbol
+  			player.setYaw(player.getYaw() + Mc.angleDiff(player.getYaw(), yaw) * k);
+  			                                  ^
+    symbol:   method angleDiff(float,float)
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoDrainModule.java:80: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/RightClickShieldModule.java:63: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/AutoPotModule.java:51: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ElytraSwapModule.java:38: error: cannot find symbol
+  					if (!match || fluid.getLevel() != 0 && !fluid.isSource()) {
+  					                                             ^
+    symbol:   method isSource()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ElytraSwapModule.java:39: error: cannot find symbol
+  				if (eq != null && eq.getSlot() == EquipmentSlot.CHEST) {
+  				                    ^
+    symbol:   method getSlot()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/AutoRespawnModule.java:32: error: cannot find symbol
+  				Mc.mc().getNetworkHandler().sendPacket(new ClientCommandC2SPacket(ClientCommandC2SPacket.Mode.PERFORM_RESPAWN));
+  				                                                                                             ^
+    symbol:   variable PERFORM_RESPAWN
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ReBuffNotifierModule.java:58: error: cannot find symbol
+  				SoundEvents.NOTE_BLOCK_PLING, this.volume.floatValue()));
+  				           ^
+    symbol:   variable NOTE_BLOCK_PLING
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:57: error: cannot find symbol
+  				ServerAddress address = ServerAddress.parse(this.lastServer.address);
+  				^
+    symbol:   class ServerAddress
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:57: error: cannot find symbol
+  				ServerAddress address = ServerAddress.parse(this.lastServer.address);
+  				                        ^
+    symbol:   variable ServerAddress
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:58: error: cannot find symbol
+  				ConnectScreen.connect(Mc.mc().currentScreen, Mc.mc(), address, this.lastServer, false, null);
+  				^
+    symbol:   variable ConnectScreen
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/ChestStealerModule.java:43: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoMendModule.java:34: error: incompatible types: Entry<RegistryEntry<Enchantment>> cannot be converted to RegistryEntry<Enchantment>
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/KeyChargeModule.java:20: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:41: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:43: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:80: error: cannot find symbol
+  				handler.clickSlot(i, 0, SlotActionType.QUICK_MOVE, player);
+  				       ^
+    symbol:   method clickSlot(int,int,SlotActionType,ClientPlayerEntity)
+--
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:78: error: cannot find symbol
+  				handler.clickSlot(screenSlot, 1, SlotActionType.THROW, player);
+  				       ^
+    symbol:   method clickSlot(int,int,SlotActionType,ClientPlayerEntity)
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/TracersModule.java:44: error: cannot find symbol
+  			Proj.Projected proj = Proj.project(p.getPos().add(0, p.getBoundingBox().getLengthY() / 2.0, 0));
+  			                                    ^
+    symbol:   method getPos()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/TargetHudModule.java:45: error: cannot find symbol
+  		String name = target instanceof PlayerEntity p ? p.getGameProfile().getName() : target.getName().getString();
+  		                                                                   ^
+    symbol:   method getName()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/FreecamModule.java:46: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/ZoomModule.java:19: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:31: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:38: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:39: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:41: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:42: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:44: error: cannot find symbol
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:45: error: cannot find symbol
+  		this.anchor = player.getPos();
+  		                    ^
+    symbol:   method getPos()
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlineEspModule.java:56: error: cannot find symbol
+  			boolean passive = e instanceof AnimalEntity || e instanceof AmbientEntity;
+  			                                                            ^
+    symbol:   class AmbientEntity
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlinesModule.java:86: error: cannot find symbol
+  			int top = Render2D.lerpColor(c1, c2, 0.0f);
+  			          ^
+    symbol:   variable Render2D
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlinesModule.java:87: error: cannot find symbol
+  			int bottom = Render2D.lerpColor(c1, c2, 1.0f);
+  			             ^
+    symbol:   variable Render2D
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlinesModule.java:112: error: cannot find symbol
+  		context.fill(x1, y1, x1 + 1, y2, Render2D.lerpColor(top, bottom, 0.5f));
+  		                                 ^
+    symbol:   variable Render2D
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlinesModule.java:113: error: cannot find symbol
+  		context.fill(x2 - 1, y1, x2, y2, Render2D.lerpColor(top, bottom, 0.5f));
+  		                                 ^
+    symbol:   variable Render2D
+--
   /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/ESPModule.java:107: error: cannot find symbol
-* Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':compileClientJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
-Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Compilation failed; see the compiler output below.
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:6: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:6: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:13: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:14: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:15: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:541: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:715: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:731: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:761: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:826: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzCustomizeScreen.java:6: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzCustomizeScreen.java:115: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:8: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:12: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:287: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:5: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:7: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:10: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/RightClickShieldModule.java:4: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/AutoPotModule.java:4: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ElytraSwapModule.java:3: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:3: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:7: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:8: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlineEspModule.java:9: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/InGameOverlayRendererMixin.java:5: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/HandledScreenMixin.java:6: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/HandledScreenMixin.java:24: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/InGameOverlayRendererMixin.java:15: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:84: error: incompatible types: Class<?> cannot be converted to Class<? extends Module>
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:93: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Proj.java:48: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Proj.java:61: error: getFov(Camera,float,boolean) has private access in GameRenderer
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Mc.java:70: error: no suitable constructor found for PositionedSoundInstance(Reference<SoundEvent>,SoundCategory,float,float)
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:101: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:108: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:116: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:875: error: close() in ClickGuiScreen cannot override close() in Screen
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:141: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:230: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:256: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:99: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:245: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:258: error: cannot find symbol
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:317: error: cannot find symbol
+  					drawMarker(context, e.getPos(), 0xFFFFFFFF, item.getStack().getCount() > 1 ? String.valueOf(item.getStack().getCount()) : null);
+  					                     ^
+    symbol:   method getPos()
+--
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/ESPModule.java:113: error: cannot find symbol
+  				if (client.player.getPos().squaredDistanceTo(pos.toCenterPos()) > maxDist * maxDist) {
+  				                 ^
+    symbol:   method getPos()
+--
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/ArrayListModule.java:41: error: cannot find symbol
+  			if (m.isEnabled() && !(m instanceof ClickGuiModuleMarker)) {
+  			                                    ^
+    symbol:   class ClickGuiModuleMarker
+--
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/NametagsModule.java:55: error: cannot find symbol
+  			String name = isPlayer ? ((PlayerEntity) e).getGameProfile().getName() : e.getName().getString();
+  			                                                            ^
+    symbol:   method getName()
+--
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/movement/SpeedModule.java:36: error: cannot find symbol
+  		if (player.isSneaking() || player.isFallFlying() || player.isTouchingWater() || player.isInLava()) {
+  		                                 ^
+    symbol:   method isFallFlying()
+--
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/movement/MoveFixModule.java:20: error: method isActive in class SilentRot cannot be applied to given types;
+  		if (Mc.player() == null || !SilentRot.isActive()) {
+  		                                     ^
+    required: long
+--
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/movement/MoveFixModule.java:23: error: cannot find symbol
+  		float diff = SilentRot.getYaw() - Mc.player().getYaw();
+  		                      ^
+    symbol:   method getYaw()
+--
 ## tail
 	at org.gradle.api.internal.tasks.compile.incremental.IncrementalResultStoringCompiler.execute(IncrementalResultStoringCompiler.java:52)
 	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler$CompileOperation.call(CompileJavaBuildOperationReportingCompiler.java:78)
@@ -369,5 +719,5 @@ Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Com
 	... 25 more
 
 
-BUILD FAILED in 1m 12s
+BUILD FAILED in 1m 40s
 2 actionable tasks: 2 executed
