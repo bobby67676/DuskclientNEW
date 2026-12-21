@@ -202,6 +202,105 @@ jobs:
           PY
           wc -l docs/SOURCE-INVENTORY.md; head -50 docs/SOURCE-INVENTORY.md
 
+      - name: Stage porting sources + module specs
+        shell: bash
+        run: |
+          set -u
+          python3 - <<'PY'
+          import os, re, shutil, zipfile
+
+          def stage(zippath, destroot, keep):
+              os.makedirs(destroot, exist_ok=True)
+              n = 0
+              if not os.path.exists(zippath):
+                  return n
+              with zipfile.ZipFile(zippath) as z:
+                  for name in z.namelist():
+                      if not name.endswith(".java"):
+                          continue
+                      if not keep(name):
+                          continue
+                      out = os.path.join(destroot, os.path.basename(name))
+                      if os.path.exists(out):
+                          out = os.path.join(destroot, name.replace("/", "_"))
+                      with z.open(name) as src, open(out, "wb") as dst:
+                          shutil.copyfileobj(src, dst)
+                      n += 1
+              return n
+
+          # Mochi: flat cc.mochi *Module.java + framework classes
+          def keep_mochi(p):
+              if "/cc/mochi/" not in p:
+                  return False
+              b = os.path.basename(p)
+              if b.endswith("Module.java") or b in ("Module.java", "ModuleCategory.java", "ModuleManager.java"):
+                  return "Access" not in b
+              return False
+
+          # Anubis: module/impl/** (minus character kit) + module/*.java + module/setting/*.java + credits
+          def keep_anubis(p):
+              if "/module/impl/render/character/" in p:
+                  return False
+              if "/module/impl/" in p:
+                  return True
+              if "/module/setting/" in p:
+                  return True
+              if re.search(r"/module/[A-Za-z]+\.java$", p):
+                  return True
+              return False
+
+          nm = stage("/tmp/dl/mochi.zip", "docs/porting/mochi", keep_mochi)
+          na = stage("/tmp/dl/anubis.zip", "docs/porting/anubis", keep_anubis)
+          print(f"staged mochi={nm} anubis={na}")
+
+          # credits.txt from mochi zip root + anubis LICENSE
+          for zp in ("/tmp/dl/mochi.zip", "/tmp/dl/anubis.zip"):
+              if not os.path.exists(zp):
+                  continue
+              with zipfile.ZipFile(zp) as z:
+                  for name in z.namelist():
+                      b = os.path.basename(name)
+                      if b in ("credits.txt", "LICENSE") and name.count("/") <= 2:
+                          tgt = f"docs/porting/{os.path.basename(zp).replace('.zip','')}-" + b
+                          with z.open(name) as src, open(tgt, "wb") as dst:
+                              shutil.copyfileobj(src, dst)
+                          print("saved", tgt)
+          PY
+          python3 - <<'PY'
+          import os, re
+          out = ["# Module specs extracted from staged Mochi/Anubis module sources\n",
+                 "Generated from docs/porting/** by fetch-sources workflow. Use with docs/SOURCE-INVENTORY.md.\n"]
+          for root, _, files in os.walk("docs/porting"):
+              for f in sorted(files):
+                  if not f.endswith(".java"):
+                      continue
+                  p = os.path.join(root, f)
+                  txt = open(p, encoding="utf-8", errors="ignore").read()
+                  out.append(f"\n## {p} ({len(txt)} bytes, {txt.count(chr(10))+1} lines)")
+                  m = re.search(r'(?:public\s+)?(?:final\s+|abstract\s+)?class\s+(\w+)(?:\s+extends\s+([\w.]+))?', txt)
+                  if m:
+                      out.append(f"- class: {m.group(1)} extends {m.group(2) or '-'}")
+                  # constructor super("Name", ...) or ("Name", Category.X, ...)
+                  for m in re.finditer(r'super\(\s*"([^"]+)"([^)]{0,120})\)', txt):
+                      out.append(f"- super-name: {m.group(1)!r} args-tail: {' '.join(m.group(2).split())[:120]}")
+                      break
+                  # setting-ish lines
+                  seen = set()
+                  for line in txt.splitlines():
+                      s = line.strip()
+                      if re.search(r'\b(BooleanSetting|NumberSetting|DoubleSetting|IntSetting|ModeSetting|StringSetting|ColorSetting|KeySetting|EnumSetting|SliderSetting|ToggleSetting|Setting<|new\s+\w*Setting\s*\()', s) and len(s) < 220:
+                          if s not in seen:
+                              seen.add(s)
+                              out.append(f"  setting: {s}")
+                  # method names (hooks)
+                  hooks = sorted(set(re.findall(r'(?:public|protected)\s+(?:void|boolean|int|double|float|String|List<[^>]+>)\s+(on[A-Z]\w+|tick\w*|render\w*|get\w+Name|getCategory)\s*\(', txt)))
+                  if hooks:
+                      out.append(f"- hooks: {', '.join(hooks[:25])}")
+          open("docs/MODULE-SPECS.md", "w").write("\n".join(out) + "\n")
+          print("wrote docs/MODULE-SPECS.md")
+          PY
+          du -sh docs/porting docs/MODULE-SPECS.md; ls docs/porting/mochi | wc -l; ls docs/porting/anubis | wc -l; wc -l docs/MODULE-SPECS.md
+
       - name: Upload downloads artifact
         uses: actions/upload-artifact@v7
         with:
@@ -217,7 +316,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/SOURCE-INVENTORY.md .github/workflows/fetch-sources.yml || true
+          git add docs/SOURCE-INVENTORY.md docs/MODULE-SPECS.md docs/porting .github/workflows/fetch-sources.yml || true
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else
