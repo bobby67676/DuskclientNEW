@@ -19,7 +19,7 @@ public class ElytraFlyModule extends Module {
 	@Override
 	public void onTick() {
 		ClientPlayerEntity player = Mc.player();
-		if (player == null || !player.isFallFlying()) {
+		if (player == null || !player.isGliding()) {
 			return;
 		}
 		Vec3d look = player.getRotationVec(1.0f);

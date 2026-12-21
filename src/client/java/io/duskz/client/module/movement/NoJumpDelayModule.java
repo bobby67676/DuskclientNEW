@@ -21,7 +21,7 @@ public class NoJumpDelayModule extends Module {
 		if (player == null) {
 			return;
 		}
-		player.jumpingCooldown = 0;
+		((io.duskz.client.mixin.LivingEntityAccessor) (Object) player).duskz$setJumpingCooldown(0);
 		if (this.jumpReset.getValue() && Mc.mc() != null) {
 			// Holding jump while on ground keeps auto-jumping, like a jump reset.
 			if (player.isOnGround() && Mc.mc().options.jumpKey.isPressed()) {

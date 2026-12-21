@@ -5,7 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.option.GameOptionsScreen;
+import net.minecraft.client.gui.screen.option.OptionsScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen;
 import net.minecraft.client.gui.screen.world.SelectWorldScreen;
@@ -96,7 +96,7 @@ public class DuskzTitleScreen extends Screen {
 		double x1 = (this.width - drawW) / 2.0 + panX;
 		double y1 = (this.height - drawH) / 2.0 + panY;
 		Identifier bg = backgroundTexture(now);
-		context.blit(bg,
+		context.drawTexturedQuad(bg,
 			(int) Math.floor(x1), (int) Math.floor(y1), (int) Math.ceil(x1 + drawW), (int) Math.ceil(y1 + drawH),
 			0.0f, 1.0f, 0.0f, 1.0f);
 	}
@@ -242,7 +242,7 @@ public class DuskzTitleScreen extends Screen {
 	}
 
 	private void blitSkin(DrawContext context, Identifier tex, int x, int y, int w, int h, int u, int v) {
-		context.blit(tex, x, y, x + w, y + h, u / 64.0f, (u + w / 7) / 64.0f, v / 64.0f, (v + h / 7) / 64.0f);
+		context.drawTexturedQuad(tex, x, y, x + w, y + h, u / 64.0f, (u + w / 7) / 64.0f, v / 64.0f, (v + h / 7) / 64.0f);
 	}
 
 	private Identifier skinTexture() {
@@ -255,10 +255,8 @@ public class DuskzTitleScreen extends Screen {
 			if (client == null || client.getSession() == null || client.getSkinProvider() == null) {
 				return FALLBACK_SKIN;
 			}
-			var profile = client.getSession().getProfile();
-			if (profile == null) {
-				return FALLBACK_SKIN;
-			}
+			com.mojang.authlib.GameProfile profile = new com.mojang.authlib.GameProfile(
+				client.getSession().getUuidOrNull(), client.getSession().getUsername());
 			var textures = client.getSkinProvider().getPlayerSkinTextures(profile);
 			if (textures != null && textures.texture() != null) {
 				this.skinTexture = textures.texture();
@@ -314,7 +312,7 @@ public class DuskzTitleScreen extends Screen {
 			case 1 -> client.setScreen(new MultiplayerScreen(this));
 			case 2 -> openRealms(client);
 			case 3 -> client.setScreen(new DuskzCustomizeScreen(this));
-			case 4 -> client.setScreen(new GameOptionsScreen(this, client.options));
+			case 4 -> client.setScreen(new OptionsScreen(this, client.options));
 			case 5 -> client.scheduleStop();
 			default -> {
 			}

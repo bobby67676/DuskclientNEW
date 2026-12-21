@@ -120,8 +120,8 @@ public class AutoAnchorModule extends Module {
 					this.state = 0;
 					return;
 				}
-				double dist = Vec3d.ofCenter(this.anchorPos).distanceTo(enemy.getPos());
-				double selfDist = Vec3d.ofCenter(this.anchorPos).distanceTo(player.getPos());
+				double dist = Vec3d.ofCenter(this.anchorPos).distanceTo(enemy.getSyncedPos());
+				double selfDist = Vec3d.ofCenter(this.anchorPos).distanceTo(player.getSyncedPos());
 				if (dist <= this.explodeRange.getValue() && selfDist > 3.0) {
 					lookAt(this.anchorPos);
 					if (this.swapBack.getValue() && this.savedSlot >= 0) {

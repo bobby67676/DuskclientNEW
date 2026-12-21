@@ -112,10 +112,6 @@ public class TriggerBotModule extends Module {
 		return key.contains("axe");
 	}
 
-	/** Keeps Items referenced for potential axe checks without hard item-class coupling. */
-	@SuppressWarnings("unused")
-	private static final ItemStack[] AXE_HINT = {new ItemStack(Items.IRON_AXE)};
-
 	/** Called by modules that land attacks so Target HUD/ESP can track the victim. */
 	public static void noteAttack(Entity target) {
 		AimAssistModule.touchLastTarget(target);

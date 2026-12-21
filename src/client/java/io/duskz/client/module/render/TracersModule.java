@@ -41,7 +41,7 @@ public class TracersModule extends Module {
 			if (client.player.distanceTo(p) > this.range.getValue()) {
 				continue;
 			}
-			Proj.Projected proj = Proj.project(p.getPos().add(0, p.getBoundingBox().getLengthY() / 2.0, 0));
+			Proj.Projected proj = Proj.project(p.getSyncedPos().add(0, p.getBoundingBox().getLengthY() / 2.0, 0));
 			if (proj == null) {
 				continue;
 			}

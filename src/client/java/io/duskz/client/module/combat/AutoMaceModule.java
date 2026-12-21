@@ -92,7 +92,7 @@ public class AutoMaceModule extends Module {
 				continue;
 			}
 			double d = player.distanceTo(e);
-			if (d <= this.aimRange.getValue() && e.getPos().y < player.getPos().y && d < bestD) {
+			if (d <= this.aimRange.getValue() && e.getSyncedPos().y < player.getSyncedPos().y && d < bestD) {
 				bestD = d;
 				best = e;
 			}

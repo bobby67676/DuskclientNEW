@@ -55,7 +55,7 @@ public class AutoDrainModule extends Module {
 			SilentRot.set(yaw, pitch, tickCount());
 		} else {
 			float k = this.flickSpeed.floatValue();
-			player.setYaw(player.getYaw() + Mc.angleDiff(player.getYaw(), yaw) * k);
+			player.setYaw(player.getYaw() + Mc.angleDifference(player.getYaw(), yaw) * k);
 			player.setPitch(player.getPitch() + (pitch - player.getPitch()) * k);
 		}
 	}
@@ -77,7 +77,7 @@ public class AutoDrainModule extends Module {
 					FluidState fluid = state.getFluidState();
 					boolean match = (this.targetWater.getValue() && fluid.isOf(Fluids.WATER))
 						|| (this.targetLava.getValue() && fluid.isOf(Fluids.LAVA));
-					if (!match || fluid.getLevel() != 0 && !fluid.isSource()) {
+					if (!match || fluid.getLevel() != 0) {
 						continue;
 					}
 					Vec3d to = Vec3d.ofCenter(pos).subtract(player.getEyePos());

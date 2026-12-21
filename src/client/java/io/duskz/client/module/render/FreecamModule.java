@@ -43,7 +43,7 @@ public class FreecamModule extends Module {
 			this.active = false;
 			return;
 		}
-		this.anchor = player.getPos();
+		this.anchor = player.getSyncedPos();
 		this.active = true;
 		cameraPos = player.getEyePos();
 	}

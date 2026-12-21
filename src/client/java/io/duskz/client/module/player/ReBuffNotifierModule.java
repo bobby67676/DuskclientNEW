@@ -1,7 +1,7 @@
 package io.duskz.client.module.player;
 
 import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.sound.PositionedSoundInstance;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
@@ -54,8 +54,8 @@ public class ReBuffNotifierModule extends Module {
 			Notifications.push("Re-buff", text);
 		}
 		if (this.soundAlert.getValue() && Mc.mc() != null && Mc.mc().getSoundManager() != null) {
-			Mc.mc().getSoundManager().play(PositionedSoundInstance.ui(
-				SoundEvents.NOTE_BLOCK_PLING, this.volume.floatValue()));
+			Mc.mc().getSoundManager().play(SimpleSoundInstance.forUI(
+				SoundEvents.UI_BUTTON_CLICK, 1.2f, this.volume.floatValue()));
 		}
 	}
 }

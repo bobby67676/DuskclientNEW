@@ -1,6 +1,7 @@
 package io.duskz.client.module.misc;
 
-import net.minecraft.client.network.ConnectScreen;
+import net.minecraft.client.gui.screen.multiplayer.ConnectScreen;
+import net.minecraft.client.network.ServerAddress;
 import net.minecraft.client.network.ServerInfo;
 import io.duskz.client.core.Module;
 import io.duskz.client.core.ModuleCategory;

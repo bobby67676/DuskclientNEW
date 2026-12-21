@@ -60,7 +60,7 @@ public class HitFxModule extends Module {
 			baseColor = this.customColor.getColor();
 		}
 		var effect = new DustParticleEffect(baseColor | 0xFF000000, this.particleSize.floatValue());
-		Vec3d center = target.getPos().add(0, target.getBoundingBox().getLengthY() * 0.6, 0);
+		Vec3d center = target.getSyncedPos().add(0, target.getBoundingBox().getLengthY() * 0.6, 0);
 		ThreadLocalRandom rnd = ThreadLocalRandom.current();
 		for (int i = 0; i < this.particleCount.intValue(); i++) {
 			double vx = (rnd.nextDouble() - 0.5) * 2.0 * this.spread.getValue() * this.speed.getValue() * 3.0;

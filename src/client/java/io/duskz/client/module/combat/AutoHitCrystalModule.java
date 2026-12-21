@@ -98,7 +98,7 @@ public class AutoHitCrystalModule extends Module {
 				double bestD = Double.MAX_VALUE;
 				for (Entity e : world.getEntities()) {
 					if (e instanceof EndCrystalEntity c) {
-						double d = c.getPos().squaredDistanceTo(this.basePos == null ? player.getPos() : Vec3d.ofCenter(this.basePos));
+						double d = c.getSyncedPos().squaredDistanceTo(this.basePos == null ? player.getSyncedPos() : Vec3d.ofCenter(this.basePos));
 						if (d < bestD) {
 							bestD = d;
 							best = c;

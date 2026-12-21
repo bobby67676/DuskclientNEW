@@ -40,7 +40,7 @@ public class ChestStealerModule extends Module {
 		for (int i = 0; i < containerSlots; i++) {
 			var slot = handler.slots.get(i);
 			if (slot.hasStack() && !isJunk(slot.getStack())) {
-				handler.clickSlot(i, 0, SlotActionType.QUICK_MOVE, player);
+				handler.onSlotClick(i, 0, SlotActionType.QUICK_MOVE, player);
 			}
 		}
 	}

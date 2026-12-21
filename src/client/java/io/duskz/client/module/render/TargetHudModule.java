@@ -42,7 +42,7 @@ public class TargetHudModule extends Module {
 		if (dist > 32.0f) {
 			return;
 		}
-		String name = target instanceof PlayerEntity p ? p.getGameProfile().getName() : target.getName().getString();
+		String name = target instanceof PlayerEntity p ? p.getName().getString() : target.getName().getString();
 		int w = 104;
 		int h = 40;
 		int x = client.getWindow().getScaledWidth() - w - 12;

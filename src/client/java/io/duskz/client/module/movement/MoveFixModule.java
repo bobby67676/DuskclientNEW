@@ -17,10 +17,10 @@ public class MoveFixModule extends Module {
 
 	/** Angle (degrees) between the silent yaw and the real yaw, or 0 when inactive. */
 	public static float correctionDegrees() {
-		if (Mc.player() == null || !SilentRot.isActive()) {
+		if (Mc.player() == null || !SilentRot.isActive(Module.tickCount())) {
 			return 0.0f;
 		}
-		float diff = SilentRot.getYaw() - Mc.player().getYaw();
+		float diff = SilentRot.yaw() - Mc.player().getYaw();
 		while (diff > 180.0f) {
 			diff -= 360.0f;
 		}

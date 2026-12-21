@@ -52,7 +52,7 @@ public class NametagsModule extends Module {
 				continue;
 			}
 			boolean friend = friends != null && io.duskz.client.core.ModuleManager.getInstance().isFriend(e);
-			String name = isPlayer ? ((PlayerEntity) e).getGameProfile().getName() : e.getName().getString();
+			String name = isPlayer ? ((PlayerEntity) e).getName().getString() : e.getName().getString();
 			String topLine = name;
 			String bottomLine = "";
 			if (this.health.getValue()) {

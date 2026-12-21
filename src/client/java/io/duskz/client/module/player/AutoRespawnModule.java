@@ -29,7 +29,7 @@ public class AutoRespawnModule extends Module {
 		if (Mc.mc().currentScreen instanceof DeathScreen) {
 			this.deathsSeen++;
 			if (this.deathsSeen > this.delayTicks.getValue() && Mc.mc().getNetworkHandler() != null) {
-				Mc.mc().getNetworkHandler().sendPacket(new ClientCommandC2SPacket(ClientCommandC2SPacket.Mode.PERFORM_RESPAWN));
+				player.requestRespawn();
 				this.deathsSeen = 0;
 			}
 		} else {

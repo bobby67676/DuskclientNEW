@@ -1,5 +1,7 @@
 package io.duskz.client.module.render;
 
+import io.duskz.client.gui.Render2D;
+
 import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.client.MinecraftClient;

@@ -2,7 +2,7 @@ package io.duskz.client.module.combat;
 
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.projectile.thrown.ThrownEnderpearlEntity;
+import net.minecraft.entity.projectile.thrown.EnderPearlEntity;
 import net.minecraft.util.math.Vec3d;
 import io.duskz.client.core.Module;
 import io.duskz.client.core.ModuleCategory;
@@ -50,7 +50,7 @@ public class PearlCatchModule extends Module {
 		}
 		if (this.tracked == null) {
 			for (Entity e : Mc.world().getEntities()) {
-				if (e instanceof ThrownEnderpearlEntity pearl && pearl.getOwner() != player
+				if (e instanceof EnderPearlEntity pearl && pearl.getOwner() != player
 					&& player.distanceTo(pearl) < 16.0) {
 					this.tracked = pearl;
 					this.trackedSince = System.currentTimeMillis();
@@ -66,14 +66,14 @@ public class PearlCatchModule extends Module {
 		if (System.currentTimeMillis() < this.flickAt) {
 			return;
 		}
-		Vec3d target = this.tracked.getPos();
+		Vec3d target = this.tracked.getSyncedPos();
 		float yaw = Mc.yawTo(player.getEyePos(), target);
 		float pitch = Mc.pitchTo(player.getEyePos(), target);
 		if (this.silentAim.getValue()) {
 			SilentRot.set(yaw, pitch, tickCount());
 		} else {
 			float k = this.flickSpeed.floatValue();
-			player.setYaw(player.getYaw() + Mc.angleDiff(player.getYaw(), yaw) * k);
+			player.setYaw(player.getYaw() + Mc.angleDifference(player.getYaw(), yaw) * k);
 			player.setPitch(player.getPitch() + (pitch - player.getPitch()) * k);
 		}
 	}

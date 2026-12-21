@@ -4,7 +4,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.projectile.thrown.ThrownEnderpearlEntity;
+import net.minecraft.entity.projectile.thrown.EnderPearlEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import io.duskz.client.core.Module;
@@ -47,7 +47,7 @@ public class PearlSwitchModule extends Module {
 			switchWeapon(player);
 		}
 		for (Entity e : world.getEntities()) {
-			if (e instanceof ThrownEnderpearlEntity pearl && pearl.getOwner() == player) {
+			if (e instanceof EnderPearlEntity pearl && pearl.getOwner() == player) {
 				if (this.seenPearls.add(pearl.getId()) && this.switchAt < 0) {
 					double min = this.minDelayMs.getValue();
 					double max = Math.max(min, this.maxDelayMs.getValue());

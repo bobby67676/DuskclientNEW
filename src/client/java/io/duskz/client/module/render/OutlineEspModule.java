@@ -6,7 +6,7 @@ import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.mob.HostileEntity;
-import net.minecraft.entity.passive.AmbientEntity;
+import net.minecraft.entity.passive.BatEntity;
 import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import io.duskz.client.core.Module;
@@ -53,7 +53,7 @@ public class OutlineEspModule extends Module {
 			}
 			boolean player = e instanceof PlayerEntity;
 			boolean hostile = e instanceof HostileEntity;
-			boolean passive = e instanceof AnimalEntity || e instanceof AmbientEntity;
+			boolean passive = e instanceof AnimalEntity || e instanceof BatEntity;
 			if (!player && !hostile && !passive) {
 				continue;
 			}

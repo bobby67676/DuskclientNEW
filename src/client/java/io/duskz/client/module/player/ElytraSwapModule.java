@@ -36,7 +36,7 @@ public class ElytraSwapModule extends Module {
 					continue;
 				}
 				EquippableComponent eq = s.get(DataComponentTypes.EQUIPPABLE);
-				if (eq != null && eq.getSlot() == EquipmentSlot.CHEST) {
+				if (eq != null && eq.slot() == EquipmentSlot.CHEST) {
 					target = i;
 					break;
 				}

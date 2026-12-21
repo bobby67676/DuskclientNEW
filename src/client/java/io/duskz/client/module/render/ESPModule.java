@@ -104,13 +104,13 @@ public class ESPModule extends Module {
 		if (this.items.getValue()) {
 			for (Entity e : client.world.getEntities()) {
 				if (e instanceof ItemEntity item && client.player.distanceTo(e) <= maxDist) {
-					drawMarker(context, e.getPos(), 0xFFFFFFFF, item.getStack().getCount() > 1 ? String.valueOf(item.getStack().getCount()) : null);
+					drawMarker(context, e.getSyncedPos(), 0xFFFFFFFF, item.getStack().getCount() > 1 ? String.valueOf(item.getStack().getCount()) : null);
 				}
 			}
 		}
 		if (this.chests.getValue()) {
 			for (BlockPos pos : this.chestCache) {
-				if (client.player.getPos().squaredDistanceTo(pos.toCenterPos()) > maxDist * maxDist) {
+				if (client.player.getSyncedPos().squaredDistanceTo(pos.toCenterPos()) > maxDist * maxDist) {
 					continue;
 				}
 				drawBox(context, new Box(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1), this.chestColor.getColor());

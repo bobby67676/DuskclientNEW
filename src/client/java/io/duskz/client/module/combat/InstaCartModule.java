@@ -84,7 +84,7 @@ public class InstaCartModule extends Module {
 		if (System.currentTimeMillis() - this.placedAt < this.releaseChargeMs.getValue()) {
 			return;
 		}
-		double dist = player.getPos().distanceTo(Vec3d.ofCenter(this.cartPos));
+		double dist = player.getSyncedPos().distanceTo(Vec3d.ofCenter(this.cartPos));
 		boolean inMargin = dist > this.releaseMargin.getValue();
 		if (!inMargin && !this.safeFallback.getValue()) {
 			return;

@@ -86,7 +86,7 @@ public class SpearReachModule extends Module {
 			if (d > this.maxReach.floatValue()) {
 				continue;
 			}
-			Vec3d to = e.getPos().add(0, e.getBoundingBox().getLengthY() / 2.0, 0).subtract(player.getEyePos());
+			Vec3d to = e.getSyncedPos().add(0, e.getBoundingBox().getLengthY() / 2.0, 0).subtract(player.getEyePos());
 			double len = to.length();
 			if (len < 1.0E-4) {
 				continue;

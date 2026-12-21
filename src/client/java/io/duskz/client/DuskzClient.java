@@ -131,7 +131,8 @@ public final class DuskzClient implements ClientModInitializer {
 		LOGGER.info("{} v{} loaded ({} modules)", NAME, VERSION, manager.getModules().size());
 	}
 
-	private static final Class<? extends Module>[] HUD_DEFAULTS = {
+	@SuppressWarnings("unchecked")
+	private static final Class<? extends Module>[] HUD_DEFAULTS = new Class[] {
 		WatermarkModule.class, StatsModule.class, CoordinatesModule.class,
 		ArrayListModule.class, KeybindsModule.class, TargetHudModule.class,
 		PotionsModule.class, ArmorModule.class, DynamicIslandModule.class

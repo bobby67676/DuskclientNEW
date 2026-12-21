@@ -75,7 +75,7 @@ public class InvManagerModule extends Module {
 				|| item == Items.ROTTEN_FLESH || item == Items.SPIDER_EYE) {
 				// Screen slot for main index i: hotbar 36..44, main 9..35.
 				int screenSlot = i < 9 ? 36 + i : 9 + (i - 9);
-				handler.clickSlot(screenSlot, 1, SlotActionType.THROW, player);
+				handler.onSlotClick(screenSlot, 1, SlotActionType.THROW, player);
 			}
 		}
 	}

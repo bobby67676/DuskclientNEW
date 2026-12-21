@@ -139,7 +139,7 @@ public final class Inv {
 		if (stack == null || stack.isEmpty() || state == null) {
 			return 1.0f;
 		}
-		return stack.getDestroySpeed(state);
+		return stack.getMiningSpeedMultiplier(state);
 	}
 
 	/** True when the click cursor currently holds nothing (required before cursor swaps). */
@@ -151,7 +151,7 @@ public final class Inv {
 		if (player == null || player.currentScreenHandler == null || Mc.mc() == null || Mc.mc().interactionManager == null) {
 			return;
 		}
-		Mc.mc().interactionManager.clickSlot(player.currentScreenHandler.syncId, screenSlot, 0, SlotActionType.PICKUP, player);
+		Mc.mc().interactionManager.onSlotClick(player.currentScreenHandler.syncId, screenSlot, 0, SlotActionType.PICKUP, player);
 	}
 
 	/** Swaps two screen-handler slots using the cursor. Cursor must be empty. */

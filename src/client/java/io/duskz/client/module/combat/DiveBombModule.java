@@ -36,7 +36,7 @@ public class DiveBombModule extends Module {
 			return;
 		}
 		boolean fallingFast = !player.isOnGround() && player.getVelocity().y < -this.fallSpeed.getValue()
-			&& !player.isFallFlying();
+			&& !player.isGliding();
 		if (fallingFast && !this.diving) {
 			int mace = Inv.findInHotbar(player, s -> s.isOf(Items.MACE));
 			if (mace < 0) {

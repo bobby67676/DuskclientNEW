@@ -57,9 +57,9 @@ public class AutoCrystalModule extends Module {
 
 		// Break existing crystals near the enemy first.
 		if (tick - this.lastBreakTick >= this.breakDelay.getValue() && player.distanceTo(enemy) <= this.breakRange.floatValue() + 4.0f) {
-			EndCrystalEntity crystal = nearestCrystal(enemy.getPos(), this.breakRange.floatValue());
+			EndCrystalEntity crystal = nearestCrystal(enemy.getSyncedPos(), this.breakRange.floatValue());
 			if (crystal != null && player.distanceTo(crystal) <= this.breakRange.floatValue()
-				&& crystal.getPos().distanceTo(player.getPos()) >= this.minSelfDamageDist.getValue()) {
+				&& crystal.getSyncedPos().distanceTo(player.getSyncedPos()) >= this.minSelfDamageDist.getValue()) {
 				Inv.attackEntity(player, crystal);
 				this.lastBreakTick = tick;
 			}
@@ -129,7 +129,7 @@ public class AutoCrystalModule extends Module {
 		double bestDist = maxDist * maxDist;
 		for (Entity e : world.getEntities()) {
 			if (e instanceof EndCrystalEntity crystal) {
-				double d = crystal.getPos().squaredDistanceTo(around);
+				double d = crystal.getSyncedPos().squaredDistanceTo(around);
 				if (d < bestDist) {
 					bestDist = d;
 					best = crystal;

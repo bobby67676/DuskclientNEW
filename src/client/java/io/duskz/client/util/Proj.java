@@ -65,7 +65,7 @@ public final class Proj {
 		}
 		Vec3d up = right.crossProduct(forward);
 		basis = new double[] {right.x, right.y, right.z, up.x, up.y, up.z, forward.x, forward.y, forward.z};
-		float fov = Mc.mc().gameRenderer.getFov(camera, 1.0f, true);
+		float fov = Mc.mc().options.getFov().getValue().floatValue();
 		if (fov <= 0.1f || fov >= 179.0f) {
 			fov = 70.0f;
 		}

@@ -43,14 +43,14 @@ public abstract class HandledScreenMixin extends Screen {
 		boolean cursorEmpty = handler.getCursorStack().isEmpty();
 		// RMB Tweak: right-click a stack with an empty cursor picks up the whole stack.
 		if (button == 1 && tweaks.isRmbTweak() && cursorEmpty) {
-			handler.clickSlot(slot.id, 0, SlotActionType.PICKUP, client.player);
+			handler.onSlotClick(slot.id, 0, SlotActionType.PICKUP, client.player);
 			cir.setReturnValue(true);
 			return;
 		}
 		// LMB Tweak With Item: left-clicking a matching stack merges everything (fast path).
 		if (button == 0 && tweaks.isLmbWithItem() && !cursorEmpty
 			&& net.minecraft.item.ItemStack.areItemsEqual(slot.getStack(), handler.getCursorStack())) {
-			handler.clickSlot(slot.id, 0, SlotActionType.PICKUP, client.player);
+			handler.onSlotClick(slot.id, 0, SlotActionType.PICKUP, client.player);
 			cir.setReturnValue(true);
 		}
 	}

@@ -33,7 +33,7 @@ public class SpeedModule extends Module {
 		if (this.onlyOnGround.getValue() && !player.isOnGround()) {
 			return;
 		}
-		if (player.isSneaking() || player.isFallFlying() || player.isTouchingWater() || player.isInLava()) {
+		if (player.isSneaking() || player.isGliding() || player.isTouchingWater() || player.isInLava()) {
 			return;
 		}
 		Vec2f input = player.input.getMovementInput();
