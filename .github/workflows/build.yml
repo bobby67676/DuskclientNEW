@@ -1,5 +1,8 @@
 name: Build DuskZ Client
 
+permissions:
+  contents: write
+
 on:
   push:
     paths-ignore:
