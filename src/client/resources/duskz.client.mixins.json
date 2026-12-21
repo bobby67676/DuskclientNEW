@@ -1,0 +1,27 @@
+{
+	"required": true,
+	"package": "io.duskz.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"TitleScreenMixin",
+		"CameraMixin",
+		"CameraAccessor",
+		"GameRendererMixin",
+		"InGameOverlayRendererMixin",
+		"KeyboardInputMixin",
+		"InputAccessor",
+		"LivingEntityAccessor",
+		"LivingEntitySwingMixin",
+		"MinecraftClientAccessor",
+		"MinecraftClientMixin",
+		"RenderTickCounterAccessor",
+		"ChatHudMixin",
+		"HandledScreenMixin",
+		"HandledScreenAccessor",
+		"PlayerEntityRendererMixin",
+		"MouseMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
