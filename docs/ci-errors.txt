@@ -1,77 +1,259 @@
-# CI build errors (run 50784356069, 2026-12-21T10:52:04Z)
+# CI build errors (run 50784499874, 2026-12-21T10:53:57Z)
 ## error lines
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:6: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:6: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:13: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:14: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:15: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:541: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:715: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:731: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:761: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:826: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzCustomizeScreen.java:6: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzCustomizeScreen.java:115: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:8: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:12: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:287: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:5: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:7: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:10: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/RightClickShieldModule.java:4: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/AutoPotModule.java:4: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ElytraSwapModule.java:3: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:3: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:7: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:8: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlineEspModule.java:9: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/InGameOverlayRendererMixin.java:5: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/HandledScreenMixin.java:6: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/HandledScreenMixin.java:24: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/InGameOverlayRendererMixin.java:15: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:84: error: incompatible types: Class<?> cannot be converted to Class<? extends Module>
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:93: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Proj.java:48: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Proj.java:61: error: getFov(Camera,float,boolean) has private access in GameRenderer
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Mc.java:70: error: no suitable constructor found for PositionedSoundInstance(Reference<SoundEvent>,SoundCategory,float,float)
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:101: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:108: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:116: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:875: error: close() in ClickGuiScreen cannot override close() in Screen
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:141: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:230: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:256: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:99: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:245: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:258: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:317: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoHitCrystalModule.java:101: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoHitCrystalModule.java:101: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/DiveBombModule.java:39: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/HitFxModule.java:63: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/HitFxModule.java:70: error: no suitable method found for addParticle(DustParticleEffect,double,double,double,double,double,double)
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoMaceModule.java:95: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoMaceModule.java:95: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/InstaCartModule.java:87: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:53: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:69: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:76: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoCrystalModule.java:60: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoCrystalModule.java:62: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoCrystalModule.java:62: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoCrystalModule.java:132: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/SpearReachModule.java:89: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoAnchorModule.java:123: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoAnchorModule.java:124: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:51: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:68: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/TriggerBotModule.java:117: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoDrainModule.java:58: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoDrainModule.java:80: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/RightClickShieldModule.java:63: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/AutoPotModule.java:51: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ElytraSwapModule.java:38: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ElytraSwapModule.java:39: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/AutoRespawnModule.java:32: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ReBuffNotifierModule.java:58: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:57: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:57: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:58: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/ChestStealerModule.java:43: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoMendModule.java:34: error: incompatible types: Entry<RegistryEntry<Enchantment>> cannot be converted to RegistryEntry<Enchantment>
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/KeyChargeModule.java:20: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:41: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:43: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:80: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/TracersModule.java:44: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/TargetHudModule.java:45: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/FreecamModule.java:46: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/ZoomModule.java:19: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:31: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:38: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:39: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:41: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:42: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:44: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:45: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlineEspModule.java:56: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlinesModule.java:86: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlinesModule.java:87: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlinesModule.java:112: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlinesModule.java:113: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/ESPModule.java:107: error: cannot find symbol
+> Task :compileClientJava FAILED
 * What went wrong:
-> Could not resolve all artifacts for configuration 'classpath'.
-   > Could not resolve net.fabricmc:fabric-loom:1.20.2.
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:6: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:6: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:13: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:14: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:15: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:541: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:715: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:731: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:761: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:826: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzCustomizeScreen.java:6: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzCustomizeScreen.java:115: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:8: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:12: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:287: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:5: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:7: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:10: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/RightClickShieldModule.java:4: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/AutoPotModule.java:4: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ElytraSwapModule.java:3: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:3: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:7: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:8: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlineEspModule.java:9: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/InGameOverlayRendererMixin.java:5: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/HandledScreenMixin.java:6: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/HandledScreenMixin.java:24: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/InGameOverlayRendererMixin.java:15: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:84: error: incompatible types: Class<?> cannot be converted to Class<? extends Module>
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:93: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Proj.java:48: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Proj.java:61: error: getFov(Camera,float,boolean) has private access in GameRenderer
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Mc.java:70: error: no suitable constructor found for PositionedSoundInstance(Reference<SoundEvent>,SoundCategory,float,float)
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:101: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:108: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:116: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:875: error: close() in ClickGuiScreen cannot override close() in Screen
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:141: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:230: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:256: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:99: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:245: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:258: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:317: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoHitCrystalModule.java:101: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoHitCrystalModule.java:101: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/DiveBombModule.java:39: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/HitFxModule.java:63: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/HitFxModule.java:70: error: no suitable method found for addParticle(DustParticleEffect,double,double,double,double,double,double)
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoMaceModule.java:95: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoMaceModule.java:95: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/InstaCartModule.java:87: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:53: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:69: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:76: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoCrystalModule.java:60: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoCrystalModule.java:62: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoCrystalModule.java:62: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoCrystalModule.java:132: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/SpearReachModule.java:89: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoAnchorModule.java:123: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoAnchorModule.java:124: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:51: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:68: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/TriggerBotModule.java:117: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoDrainModule.java:58: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/AutoDrainModule.java:80: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/RightClickShieldModule.java:63: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/AutoPotModule.java:51: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ElytraSwapModule.java:38: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ElytraSwapModule.java:39: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/AutoRespawnModule.java:32: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ReBuffNotifierModule.java:58: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:57: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:57: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:58: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/ChestStealerModule.java:43: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoMendModule.java:34: error: incompatible types: Entry<RegistryEntry<Enchantment>> cannot be converted to RegistryEntry<Enchantment>
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/KeyChargeModule.java:20: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:41: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:43: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:80: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/TracersModule.java:44: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/TargetHudModule.java:45: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/FreecamModule.java:46: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/ZoomModule.java:19: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:31: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:38: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:39: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:41: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:42: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:44: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/AmbienceModule.java:45: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlineEspModule.java:56: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlinesModule.java:86: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlinesModule.java:87: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlinesModule.java:112: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlinesModule.java:113: error: cannot find symbol
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/ESPModule.java:107: error: cannot find symbol
 * Exception is:
-org.gradle.api.ProjectConfigurationException: A problem occurred configuring root project 'duskz-client'.
-	at org.gradle.configuration.project.LifecycleProjectEvaluator.wrapException(LifecycleProjectEvaluator.java:84)
-Caused by: org.gradle.api.internal.artifacts.ivyservice.TypedResolveException: Could not resolve all artifacts for configuration 'classpath'.
-	at org.gradle.api.internal.artifacts.ResolveExceptionMapper.mapFailure(ResolveExceptionMapper.java:74)
-	at org.gradle.api.internal.artifacts.ResolveExceptionMapper.mapFailures(ResolveExceptionMapper.java:66)
-Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve net.fabricmc:fabric-loom:1.20.2.
-Caused by: org.gradle.internal.component.resolution.failure.exception.VariantSelectionByAttributesException: Dependency requires at least JVM runtime version 25. This build uses a Java 21 JVM.
-BUILD FAILED in 13s
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':compileClientJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Compilation failed; see the compiler output below.
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:6: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:6: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:13: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:14: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:15: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:541: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:715: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:731: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:761: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:826: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzCustomizeScreen.java:6: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzCustomizeScreen.java:115: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:8: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:12: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:287: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlCatchModule.java:5: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:7: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/PearlSwitchModule.java:10: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/combat/RightClickShieldModule.java:4: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/AutoPotModule.java:4: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ElytraSwapModule.java:3: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/AutoReconnectModule.java:3: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:7: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/misc/InvManagerModule.java:8: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/OutlineEspModule.java:9: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/InGameOverlayRendererMixin.java:5: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/HandledScreenMixin.java:6: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/HandledScreenMixin.java:24: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/mixin/InGameOverlayRendererMixin.java:15: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:84: error: incompatible types: Class<?> cannot be converted to Class<? extends Module>
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/DuskzClient.java:93: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Proj.java:48: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Proj.java:61: error: getFov(Camera,float,boolean) has private access in GameRenderer
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Mc.java:70: error: no suitable constructor found for PositionedSoundInstance(Reference<SoundEvent>,SoundCategory,float,float)
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:101: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:108: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:116: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/ClickGuiScreen.java:875: error: close() in ClickGuiScreen cannot override close() in Screen
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:141: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:230: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/core/ModuleManager.java:256: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:99: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:245: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:258: error: cannot find symbol
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:317: error: cannot find symbol
 ## tail
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
-	at org.gradle.configuration.BuildOperationFiringProjectsPreparer.prepareProjects(BuildOperationFiringProjectsPreparer.java:40)
-	at org.gradle.initialization.VintageBuildModelController.lambda$prepareProjects$0(VintageBuildModelController.java:83)
-	at org.gradle.internal.model.StateTransitionController.lambda$doTransition$0(StateTransitionController.java:313)
-	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:324)
-	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:312)
-	at org.gradle.internal.model.StateTransitionController.lambda$transitionIfNotPreviously$0(StateTransitionController.java:271)
-	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:35)
-	at org.gradle.internal.model.StateTransitionController.transitionIfNotPreviously(StateTransitionController.java:267)
-	at org.gradle.initialization.VintageBuildModelController.prepareProjects(VintageBuildModelController.java:83)
-	at org.gradle.initialization.VintageBuildModelController.prepareToScheduleTasks(VintageBuildModelController.java:70)
-	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$prepareToScheduleTasks$0(DefaultBuildLifecycleController.java:184)
-	at org.gradle.internal.model.StateTransitionController.lambda$doTransition$0(StateTransitionController.java:313)
-	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:324)
-	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:312)
-	at org.gradle.internal.model.StateTransitionController.lambda$maybeTransition$0(StateTransitionController.java:248)
-	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:35)
-	at org.gradle.internal.model.StateTransitionController.maybeTransition(StateTransitionController.java:244)
-	at org.gradle.internal.build.DefaultBuildLifecycleController.prepareToScheduleTasks(DefaultBuildLifecycleController.java:182)
-	at org.gradle.internal.buildtree.DefaultBuildTreeWorkPreparer.scheduleRequestedTasks(DefaultBuildTreeWorkPreparer.java:35)
-	at org.gradle.internal.cc.impl.barrier.BarrierAwareBuildTreeWorkPreparer.scheduleRequestedTasks$lambda$0(BarrierAwareBuildTreeWorkPreparer.kt:34)
-	at org.gradle.internal.cc.impl.barrier.VintageConfigurationTimeActionRunner.runConfigurationTimeAction(VintageConfigurationTimeActionRunner.kt:48)
-	at org.gradle.internal.cc.impl.barrier.BarrierAwareBuildTreeWorkPreparer.scheduleRequestedTasks(BarrierAwareBuildTreeWorkPreparer.kt:33)
-	at org.gradle.internal.cc.impl.VintageBuildTreeWorkController$scheduleAndRunRequestedTasks$1$finalizedGraph$1.call(VintageBuildTreeWorkController.kt:37)
-	at org.gradle.internal.cc.impl.VintageBuildTreeWorkController$scheduleAndRunRequestedTasks$1$finalizedGraph$1.call(VintageBuildTreeWorkController.kt:37)
-	at org.gradle.internal.Try.ofFailable(Try.java:46)
-	at org.gradle.internal.cc.impl.VintageBuildTreeWorkController$scheduleAndRunRequestedTasks$1.apply(VintageBuildTreeWorkController.kt:37)
-	at org.gradle.internal.cc.impl.VintageBuildTreeWorkController$scheduleAndRunRequestedTasks$1.apply(VintageBuildTreeWorkController.kt:36)
-	at org.gradle.composite.internal.DefaultIncludedBuildTaskGraph.withNewWorkGraph(DefaultIncludedBuildTaskGraph.java:115)
-	at org.gradle.internal.cc.impl.VintageBuildTreeWorkController.scheduleAndRunRequestedTasks(VintageBuildTreeWorkController.kt:36)
-	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.lambda$scheduleAndRunTasks$0(DefaultBuildTreeLifecycleController.java:79)
-	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.lambda$runBuild$0(DefaultBuildTreeLifecycleController.java:159)
-	at org.gradle.internal.model.StateTransitionController.lambda$transition$2(StateTransitionController.java:227)
-	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:324)
-	at org.gradle.internal.model.StateTransitionController.lambda$transition$1(StateTransitionController.java:227)
-	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:45)
-	at org.gradle.internal.model.StateTransitionController.transition(StateTransitionController.java:227)
-	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.runBuild(DefaultBuildTreeLifecycleController.java:156)
-	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.scheduleAndRunTasks(DefaultBuildTreeLifecycleController.java:79)
-	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.scheduleAndRunTasks(DefaultBuildTreeLifecycleController.java:74)
-	at org.gradle.tooling.internal.provider.ExecuteBuildActionRunner.run(ExecuteBuildActionRunner.java:31)
-	at org.gradle.launcher.exec.ChainingBuildActionRunner.run(ChainingBuildActionRunner.java:35)
-	at org.gradle.internal.buildtree.ProblemReportingBuildActionRunner.run(ProblemReportingBuildActionRunner.java:55)
-	at org.gradle.launcher.exec.BuildOutcomeReportingBuildActionRunner.run(BuildOutcomeReportingBuildActionRunner.java:83)
-	at org.gradle.tooling.internal.provider.FileSystemWatchingBuildActionRunner.run(FileSystemWatchingBuildActionRunner.java:118)
-	at org.gradle.launcher.exec.BuildCompletionNotifyingBuildActionRunner.run(BuildCompletionNotifyingBuildActionRunner.java:64)
-	at org.gradle.launcher.exec.RootBuildLifecycleBuildActionExecutor.lambda$execute$0(RootBuildLifecycleBuildActionExecutor.java:100)
-	at org.gradle.composite.internal.DefaultRootBuildState.run(DefaultRootBuildState.java:114)
-	at org.gradle.launcher.exec.RootBuildLifecycleBuildActionExecutor.execute(RootBuildLifecycleBuildActionExecutor.java:100)
-	at org.gradle.launcher.exec.DefaultBuildTreeActionExecutor.runBuildTreeLifecycle(DefaultBuildTreeActionExecutor.java:147)
-	at org.gradle.launcher.exec.DefaultBuildTreeActionExecutor.access$100(DefaultBuildTreeActionExecutor.java:55)
-	at org.gradle.launcher.exec.DefaultBuildTreeActionExecutor$2.call(DefaultBuildTreeActionExecutor.java:109)
-	at org.gradle.launcher.exec.DefaultBuildTreeActionExecutor$2.call(DefaultBuildTreeActionExecutor.java:103)
+	at org.gradle.api.internal.tasks.compile.incremental.IncrementalResultStoringCompiler.execute(IncrementalResultStoringCompiler.java:52)
+	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler$CompileOperation.call(CompileJavaBuildOperationReportingCompiler.java:78)
+	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler$CompileOperation.call(CompileJavaBuildOperationReportingCompiler.java:52)
 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
@@ -79,57 +261,113 @@ BUILD FAILED in 13s
 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.launcher.exec.DefaultBuildTreeActionExecutor.runAsBuildOperation(DefaultBuildTreeActionExecutor.java:103)
-	at org.gradle.launcher.exec.DefaultBuildTreeActionExecutor.lambda$runBuildTreeAction$0(DefaultBuildTreeActionExecutor.java:97)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:291)
-	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:289)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:285)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:277)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
-	at org.gradle.launcher.exec.DefaultBuildTreeActionExecutor.runBuildTreeAction(DefaultBuildTreeActionExecutor.java:97)
-	at org.gradle.tooling.internal.provider.continuous.ContinuousBuildActionExecutor.execute(ContinuousBuildActionExecutor.java:111)
-	at org.gradle.tooling.internal.provider.SubscribableBuildActionExecutor.execute(SubscribableBuildActionExecutor.java:72)
-	at org.gradle.internal.session.DefaultBuildSessionContext.execute(DefaultBuildSessionContext.java:46)
-	at org.gradle.internal.buildprocess.execution.BuildSessionLifecycleBuildActionExecutor$ActionImpl.apply(BuildSessionLifecycleBuildActionExecutor.java:106)
-	at org.gradle.internal.buildprocess.execution.BuildSessionLifecycleBuildActionExecutor$ActionImpl.apply(BuildSessionLifecycleBuildActionExecutor.java:94)
-	at org.gradle.internal.session.BuildSessionState.run(BuildSessionState.java:73)
-	at org.gradle.internal.buildprocess.execution.BuildSessionLifecycleBuildActionExecutor.execute(BuildSessionLifecycleBuildActionExecutor.java:67)
-	at org.gradle.internal.buildprocess.execution.BuildSessionLifecycleBuildActionExecutor.execute(BuildSessionLifecycleBuildActionExecutor.java:45)
-	at org.gradle.internal.buildprocess.execution.StartParamsValidatingActionExecutor.execute(StartParamsValidatingActionExecutor.java:57)
-	at org.gradle.internal.buildprocess.execution.StartParamsValidatingActionExecutor.execute(StartParamsValidatingActionExecutor.java:32)
-	at org.gradle.internal.buildprocess.execution.SessionFailureReportingActionExecutor.execute(SessionFailureReportingActionExecutor.java:51)
-	at org.gradle.internal.buildprocess.execution.SessionFailureReportingActionExecutor.execute(SessionFailureReportingActionExecutor.java:39)
-	at org.gradle.internal.buildprocess.execution.SetupLoggingActionExecutor.execute(SetupLoggingActionExecutor.java:47)
-	at org.gradle.internal.buildprocess.execution.SetupLoggingActionExecutor.execute(SetupLoggingActionExecutor.java:31)
-	at org.gradle.launcher.daemon.server.exec.ExecuteBuild.doBuild(ExecuteBuild.java:70)
-	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
-	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
-	at org.gradle.launcher.daemon.server.exec.WatchForDisconnection.execute(WatchForDisconnection.java:39)
-	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
-	at org.gradle.launcher.daemon.server.exec.ResetDeprecationLogger.execute(ResetDeprecationLogger.java:29)
-	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
-	at org.gradle.launcher.daemon.server.exec.RequestStopIfSingleUsedDaemon.execute(RequestStopIfSingleUsedDaemon.java:35)
-	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
-	at org.gradle.launcher.daemon.server.exec.ForwardClientInput.lambda$execute$0(ForwardClientInput.java:40)
-	at org.gradle.internal.daemon.clientinput.ClientInputForwarder.forwardInput(ClientInputForwarder.java:80)
-	at org.gradle.launcher.daemon.server.exec.ForwardClientInput.execute(ForwardClientInput.java:37)
-	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
-	at org.gradle.launcher.daemon.server.exec.LogAndCheckHealth.execute(LogAndCheckHealth.java:64)
-	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
-	at org.gradle.launcher.daemon.server.exec.ApplyClientEnvironmentVariables.doBuild(ApplyClientEnvironmentVariables.java:82)
-	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
-	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
-	at org.gradle.launcher.daemon.server.exec.LogToClient.doBuild(LogToClient.java:63)
-	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
-	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
-	at org.gradle.launcher.daemon.server.exec.EstablishBuildEnvironment.doBuild(EstablishBuildEnvironment.java:74)
-	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
-	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
-	at org.gradle.launcher.daemon.server.exec.StartBuildOrRespondWithBusy$1.run(StartBuildOrRespondWithBusy.java:52)
-	at org.gradle.launcher.daemon.server.DaemonStateCoordinator.lambda$runCommand$0(DaemonStateCoordinator.java:321)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler.execute(CompileJavaBuildOperationReportingCompiler.java:49)
+	at org.gradle.api.tasks.compile.JavaCompile.performCompilation(JavaCompile.java:231)
+	at org.gradle.api.tasks.compile.JavaCompile.performIncrementalCompilation(JavaCompile.java:172)
+	at org.gradle.api.tasks.compile.JavaCompile.compile(JavaCompile.java:157)
+	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+	at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.doExecute(IncrementalTaskAction.java:45)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+	at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.execute(IncrementalTaskAction.java:26)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:274)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:259)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:242)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:225)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:191)
+	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
+	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
+	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
+	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
+	at org.gradle.internal.Either$Right.fold(Either.java:176)
+	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:78)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:64)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:104)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:64)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:90)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:320)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
+	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:364)
+	... 25 more
 
 
-BUILD FAILED in 13s
+BUILD FAILED in 1m 12s
+2 actionable tasks: 2 executed
