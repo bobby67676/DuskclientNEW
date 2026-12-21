@@ -138,7 +138,7 @@ public final class ModuleManager {
 
 	public boolean isFriend(Entity entity) {
 		if (entity instanceof PlayerEntity player) {
-			return isFriend(player.getGameProfile().getName());
+			return isFriend(player.getName().getString());
 		}
 		return false;
 	}

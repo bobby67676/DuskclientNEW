@@ -4,8 +4,6 @@ import net.minecraft.item.AxeItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.item.PickaxeItem;
-import net.minecraft.item.SwordItem;
 import net.minecraft.screen.slot.SlotActionType;
 import io.duskz.client.core.Module;
 import io.duskz.client.core.ModuleCategory;
@@ -38,9 +36,9 @@ public class InvManagerModule extends Module {
 			return;
 		}
 		if (this.sortHotbar.getValue()) {
-			ensureInHotbar(player, 0, s -> s.getItem() instanceof SwordItem);
+			ensureInHotbar(player, 0, s -> Inv.isSword(s));
 			ensureInHotbar(player, 1, s -> s.getItem() instanceof AxeItem);
-			ensureInHotbar(player, 2, s -> s.getItem() instanceof PickaxeItem);
+			ensureInHotbar(player, 2, s -> Inv.isPickaxe(s));
 			ensureInHotbar(player, 3, s -> s.isOf(Items.TOTEM_OF_UNDYING));
 			ensureInHotbar(player, 4, s -> s.isOf(Items.ENDER_PEARL));
 			ensureInHotbar(player, 5, Inv::isFood);

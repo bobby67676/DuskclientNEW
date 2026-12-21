@@ -26,6 +26,9 @@ public abstract class Module {
 	/** When true, the bind is a hold-to-activate key: it never toggles the module;
 	 *  {@link #onTick()} also runs while the bind is held. */
 	private boolean holdBind;
+	/** When true, the bind is a hold-to-activate key: it never toggles the module;
+	 *  {@link #onTick()} also runs while the bind is held. */
+	private boolean holdBind;
 	/** Short value shown next to the module in the ArrayList HUD (e.g. a mode name). */
 	private String displaySuffix = "";
 
@@ -81,6 +84,14 @@ public abstract class Module {
 
 	protected void setActivation(boolean activation) {
 		this.activation = activation;
+	}
+
+	public boolean isHoldBind() {
+		return this.holdBind;
+	}
+
+	protected void setHoldBind(boolean holdBind) {
+		this.holdBind = holdBind;
 	}
 
 	public String getDisplaySuffix() {

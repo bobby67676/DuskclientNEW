@@ -10,9 +10,10 @@ import java.util.Set;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.gui.Click;
+import net.minecraft.client.input.CharInput;
+import net.minecraft.client.input.KeyInput;
+import org.lwjgl.glfw.GLFW;
 import net.minecraft.text.Text;
 import io.duskz.client.core.Module;
 import io.duskz.client.core.ModuleCategory;
@@ -24,6 +25,7 @@ import io.duskz.client.core.setting.NumberSetting;
 import io.duskz.client.core.setting.Setting;
 import io.duskz.client.core.setting.StringSetting;
 import io.duskz.client.module.misc.ClickGuiModule;
+import io.duskz.client.util.Mc;
 
 /**
  * DuskZ ClickGUI: five category columns with toggles, expandable settings,
@@ -59,6 +61,7 @@ public class ClickGuiScreen extends Screen {
 	private int lastMouseY;
 
 	private Module capturingBind;
+	private final boolean[] prevKeys = new boolean[512];
 	private StringSetting editingString;
 	private StringBuilder editBuffer;
 
@@ -538,14 +541,14 @@ public class ClickGuiScreen extends Screen {
 
 	// ------------------------------------------------------------ input
 
-	public boolean mouseClicked(MouseButtonEvent event, boolean doubled) {
-		if (event == null || event.buttonInfo() == null) {
+	public boolean mouseClicked(Click click, boolean doubled) {
+		if (click == null) {
 			return false;
 		}
 		MinecraftClient client = MinecraftClient.getInstance();
-		int button = event.buttonInfo().button();
-		double mx = event.x();
-		double my = event.y();
+		int button = click.button();
+		double mx = client.mouse.getX();
+		double my = client.mouse.getY();
 		this.lastMouseX = (int) mx;
 		this.lastMouseY = (int) my;
 
@@ -712,11 +715,11 @@ public class ClickGuiScreen extends Screen {
 		return false;
 	}
 
-	public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
-		if (event == null) {
+	public boolean mouseDragged(Click click, double dragX, double dragY) {
+		if (click == null) {
 			return false;
 		}
-		double mx = event.x();
+		double mx = MinecraftClient.getInstance().mouse.getX();
 		if (this.dragNumber != null) {
 			applyNumberDrag((int) mx);
 			return true;
@@ -728,7 +731,7 @@ public class ClickGuiScreen extends Screen {
 		return false;
 	}
 
-	public boolean mouseReleased(MouseButtonEvent event) {
+	public boolean mouseReleased(Click click) {
 		this.dragNumber = null;
 		this.dragColor = null;
 		this.dragChannel = -1;
@@ -758,88 +761,110 @@ public class ClickGuiScreen extends Screen {
 		markDirty();
 	}
 
-	public boolean keyPressed(KeyEvent event) {
-		if (event == null) {
-			return false;
-		}
-		int key = event.key();
-
-		// Bind capture.
-		if (this.capturingBind != null) {
-			if (key == 256) { // ESC clears
-				this.capturingBind.setBind(-1);
-			} else if (key != 340 && key != 344) {
-				this.capturingBind.setBind(key);
-			} else {
-				return true;
-			}
-			finishCapture();
-			return true;
-		}
-
-		// String editing.
-		if (this.editingString != null) {
-			if (key == 257 || key == 335) { // ENTER
-				finishStringEdit();
-			} else if (key == 256) { // ESC cancels and closes later
-				this.editingString = null;
-				this.editBuffer = null;
-			} else if (key == 259) { // BACKSPACE
-				if (this.editBuffer.length() > 0) {
-					this.editBuffer.deleteCharAt(this.editBuffer.length() - 1);
-				}
-			}
-			return true;
-		}
-
-		// Search editing.
-		if (this.searchFocused) {
-			if (key == 259) {
-				if (!this.searchText.isEmpty()) {
-					this.searchText = this.searchText.substring(0, this.searchText.length() - 1);
-				}
-				return true;
-			}
-			if (key == 256) {
-				if (!this.searchText.isEmpty()) {
-					this.searchText = "";
-					return true;
-				}
-				this.searchFocused = false;
-				close();
-				return true;
-			}
-			if (key == 257) {
-				this.searchFocused = false;
-				return true;
-			}
-			return true;
-		}
-
-		if (key == 256) {
-			close();
-			return true;
-		}
-		return false;
+	public boolean keyPressed(KeyInput input) {
+		// Key handling (bind capture, editing shortcuts, ESC) is polled in tick().
+		return true;
 	}
 
-	public boolean charTyped(CharacterEvent event) {
-		if (event == null) {
-			return false;
+	@Override
+	public void tick() {
+		super.tick();
+		long handle = Mc.windowHandle();
+		if (handle == 0L) {
+			return;
 		}
-		int codePoint = event.codePoint();
-		if (this.editingString != null && this.editBuffer != null) {
-			if (codePoint >= 32 && codePoint != 127) {
-				this.editBuffer.appendCodePoint(codePoint);
+		// Collect rising edges this tick.
+		int edgeKey = -1;
+		boolean escEdge = false;
+		boolean backEdge = false;
+		boolean enterEdge = false;
+		for (int k = 0; k < 512; k++) {
+			boolean down = GLFW.glfwGetKey(handle, k) == GLFW.GLFW_PRESS;
+			boolean edge = down && !this.prevKeys[k];
+			this.prevKeys[k] = down;
+			if (!edge) {
+				continue;
+			}
+			if (edgeKey < 0) {
+				edgeKey = k;
+			}
+			if (k == 256) {
+				escEdge = true;
+			} else if (k == 259) {
+				backEdge = true;
+			} else if (k == 257 || k == 335) {
+				enterEdge = true;
+			}
+		}
+		if (this.capturingBind != null) {
+			if (edgeKey >= 0) {
+				if (edgeKey == 256) {
+					this.capturingBind.setBind(-1);
+				} else {
+					this.capturingBind.setBind(edgeKey);
+				}
+				finishCapture();
+			}
+			return;
+		}
+		if (this.editingString != null) {
+			if (backEdge && this.editBuffer.length() > 0) {
+				this.editBuffer.deleteCharAt(this.editBuffer.length() - 1);
 				this.editingString.setValue(this.editBuffer.toString());
 				markDirty();
 			}
+			if (enterEdge) {
+				finishStringEdit();
+			} else if (escEdge) {
+				this.editingString = null;
+				this.editBuffer = null;
+			}
+			return;
+		}
+		if (this.searchFocused) {
+			if (backEdge && !this.searchText.isEmpty()) {
+				this.searchText = this.searchText.substring(0, this.searchText.length() - 1);
+			}
+			if (escEdge) {
+				if (!this.searchText.isEmpty()) {
+					this.searchText = "";
+				} else {
+					this.searchFocused = false;
+					closeGui();
+				}
+			} else if (enterEdge) {
+				this.searchFocused = false;
+			}
+			return;
+		}
+		if (escEdge) {
+			closeGui();
+		}
+	}
+
+	public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
+		this.lastMouseX = (int) mouseX;
+		this.lastMouseY = (int) mouseY;
+		handleScroll(verticalAmount);
+		return true;
+	}
+
+	public boolean charTyped(CharInput event) {
+		if (event == null) {
+			return false;
+		}
+		String typed = event.asString();
+		if (typed == null || typed.length() != 1 || typed.charAt(0) < 32 || typed.charAt(0) == 127) {
+			return true;
+		}
+		if (this.editingString != null && this.editBuffer != null) {
+			this.editBuffer.append(typed);
+			this.editingString.setValue(this.editBuffer.toString());
+			markDirty();
 			return true;
 		}
 		if (this.searchFocused) {
-			if (codePoint >= 32 && codePoint != 127) {
-				this.searchText += new String(Character.toChars(codePoint));
-			}
+			this.searchText += typed;
 			return true;
 		}
 		return false;
@@ -872,7 +897,7 @@ public class ClickGuiScreen extends Screen {
 		}
 	}
 
-	private void close() {
+	private void closeGui() {
 		MinecraftClient client = MinecraftClient.getInstance();
 		if (client != null) {
 			client.setScreen(null);

@@ -1,7 +1,6 @@
 package io.duskz.client.module.combat;
 
 import net.minecraft.item.Items;
-import net.minecraft.item.SwordItem;
 import net.minecraft.util.Hand;
 import io.duskz.client.core.Module;
 import io.duskz.client.core.ModuleCategory;
@@ -60,7 +59,7 @@ public class RightClickShieldModule extends Module {
 	}
 
 	private boolean weaponMatches(net.minecraft.item.ItemStack stack) {
-		boolean sword = stack.getItem() instanceof SwordItem;
+		boolean sword = Inv.isSword(stack);
 		boolean axe = stack.getItem() instanceof net.minecraft.item.AxeItem;
 		return switch (this.weaponType.getValue()) {
 			case "Axe" -> axe;

@@ -45,7 +45,14 @@ public final class Proj {
 			basis = null;
 			return;
 		}
-		camPos = camera.getPos();
+		try {
+			camPos = ((io.duskz.client.mixin.CameraAccessor) (Object) camera).duskz$getPos();
+		} catch (Throwable ignored) {
+			camPos = null;
+		}
+		if (camPos == null) {
+			camPos = Mc.player() != null ? Mc.player().getEyePos() : Vec3d.ZERO;
+		}
 		float yawRad = (float) Math.toRadians(camera.getYaw());
 		float pitchRad = (float) Math.toRadians(camera.getPitch());
 		double cosP = Math.cos(pitchRad);

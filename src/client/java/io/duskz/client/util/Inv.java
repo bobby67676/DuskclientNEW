@@ -3,7 +3,7 @@ package io.duskz.client.util;
 import java.util.function.Predicate;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.component.DataComponents;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.FoodComponent;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.Item;
@@ -97,15 +97,41 @@ public final class Inv {
 		return total;
 	}
 
+	public static boolean isSword(ItemStack stack) {
+		if (stack == null || stack.isEmpty()) {
+			return false;
+		}
+		var item = stack.getItem();
+		return item == net.minecraft.item.Items.WOODEN_SWORD || item == net.minecraft.item.Items.STONE_SWORD
+			|| item == net.minecraft.item.Items.COPPER_SWORD || item == net.minecraft.item.Items.GOLDEN_SWORD
+			|| item == net.minecraft.item.Items.IRON_SWORD || item == net.minecraft.item.Items.DIAMOND_SWORD
+			|| item == net.minecraft.item.Items.NETHERITE_SWORD;
+	}
+
+	public static boolean isAxe(ItemStack stack) {
+		return stack != null && !stack.isEmpty() && stack.getItem() instanceof net.minecraft.item.AxeItem;
+	}
+
+	public static boolean isPickaxe(ItemStack stack) {
+		if (stack == null || stack.isEmpty()) {
+			return false;
+		}
+		var item = stack.getItem();
+		return item == net.minecraft.item.Items.WOODEN_PICKAXE || item == net.minecraft.item.Items.STONE_PICKAXE
+			|| item == net.minecraft.item.Items.COPPER_PICKAXE || item == net.minecraft.item.Items.GOLDEN_PICKAXE
+			|| item == net.minecraft.item.Items.IRON_PICKAXE || item == net.minecraft.item.Items.DIAMOND_PICKAXE
+			|| item == net.minecraft.item.Items.NETHERITE_PICKAXE;
+	}
+
 	public static boolean isWeapon(ItemStack stack) {
-		return stack != null && !stack.isEmpty() && stack.get(DataComponents.WEAPON) != null;
+		return stack != null && !stack.isEmpty() && stack.get(DataComponentTypes.WEAPON) != null;
 	}
 
 	public static boolean isFood(ItemStack stack) {
 		if (stack == null || stack.isEmpty()) {
 			return false;
 		}
-		FoodComponent food = stack.get(DataComponents.FOOD);
+		FoodComponent food = stack.get(DataComponentTypes.FOOD);
 		return food != null;
 	}
 

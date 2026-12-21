@@ -10,4 +10,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface CameraAccessor {
 	@Accessor("pos")
 	void duskz$setPos(Vec3d pos);
+
+	@Accessor("pos")
+	Vec3d duskz$getPos();
 }

@@ -3,7 +3,7 @@ package io.duskz.client.gui;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.gui.Click;
 import net.minecraft.text.Text;
 import io.duskz.client.core.ConfigManager;
 import io.duskz.client.core.ModuleManager;
@@ -112,13 +112,13 @@ public class DuskzCustomizeScreen extends Screen {
 		return y + h + 8;
 	}
 
-	public boolean mouseClicked(MouseButtonEvent event, boolean doubled) {
-		if (event == null || event.buttonInfo() == null || event.buttonInfo().button() != 0) {
+	public boolean mouseClicked(Click click, boolean doubled) {
+		if (click == null || click.button() != 0 || this.client == null) {
 			return false;
 		}
 		ConfigManager cfg = config();
-		double mx = event.x();
-		double my = event.y();
+		double mx = this.client.mouse.getX();
+		double my = this.client.mouse.getY();
 		int cx = this.width / 2;
 		int x = cx - 170;
 		int w = 340;

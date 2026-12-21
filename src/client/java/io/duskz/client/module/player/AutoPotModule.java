@@ -1,7 +1,7 @@
 package io.duskz.client.module.player;
 
 import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.component.DataComponents;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.PotionContentsComponent;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
@@ -48,7 +48,7 @@ public class AutoPotModule extends Module {
 	}
 
 	static boolean potionHasEffect(ItemStack stack, net.minecraft.registry.entry.RegistryEntry<net.minecraft.entity.effect.StatusEffect> effect) {
-		PotionContentsComponent contents = stack.get(DataComponents.POTION_CONTENTS);
+		PotionContentsComponent contents = stack.get(DataComponentTypes.POTION_CONTENTS);
 		if (contents == null) {
 			return false;
 		}

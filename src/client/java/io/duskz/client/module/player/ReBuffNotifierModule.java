@@ -54,8 +54,8 @@ public class ReBuffNotifierModule extends Module {
 			Notifications.push("Re-buff", text);
 		}
 		if (this.soundAlert.getValue() && Mc.mc() != null && Mc.mc().getSoundManager() != null) {
-			Mc.mc().getSoundManager().play(new PositionedSoundInstance(
-				SoundEvents.NOTE_BLOCK_PLING, SoundCategory.MASTER, this.volume.floatValue(), 1.2f));
+			Mc.mc().getSoundManager().play(PositionedSoundInstance.ui(
+				SoundEvents.NOTE_BLOCK_PLING, this.volume.floatValue()));
 		}
 	}
 }

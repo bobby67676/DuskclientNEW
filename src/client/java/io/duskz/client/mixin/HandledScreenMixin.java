@@ -3,7 +3,7 @@ package io.duskz.client.mixin;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
-import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.gui.Click;
 import net.minecraft.screen.slot.Slot;
 import net.minecraft.screen.slot.SlotActionType;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,7 +21,7 @@ public abstract class HandledScreenMixin extends Screen {
 	}
 
 	@Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true, require = 0)
-	private void duskz$mouseTweaks(MouseButtonEvent event, boolean doubled, CallbackInfoReturnable<Boolean> cir) {
+	private void duskz$mouseTweaks(Click click, boolean doubled, CallbackInfoReturnable<Boolean> cir) {
 		ModuleManager manager = ModuleManager.getInstance();
 		MinecraftClient client = MinecraftClient.getInstance();
 		if (manager == null || client == null || client.player == null) {
@@ -39,7 +39,7 @@ public abstract class HandledScreenMixin extends Screen {
 		if (handler == null) {
 			return;
 		}
-		int button = event.buttonInfo().button();
+		int button = click.button();
 		boolean cursorEmpty = handler.getCursorStack().isEmpty();
 		// RMB Tweak: right-click a stack with an empty cursor picks up the whole stack.
 		if (button == 1 && tweaks.isRmbTweak() && cursorEmpty) {

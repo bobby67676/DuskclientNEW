@@ -7,7 +7,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.projectile.thrown.ThrownEnderpearlEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.item.SwordItem;
 import io.duskz.client.core.Module;
 import io.duskz.client.core.ModuleCategory;
 import io.duskz.client.core.setting.BooleanSetting;
@@ -65,7 +64,7 @@ public class PearlSwitchModule extends Module {
 	private void switchWeapon(net.minecraft.client.network.ClientPlayerEntity player) {
 		int slot = -1;
 		if (this.sword.getValue()) {
-			slot = Inv.findInHotbar(player, s -> s.getItem() instanceof SwordItem);
+			slot = Inv.findInHotbar(player, s -> Inv.isSword(s));
 		}
 		if (slot < 0 && this.totem.getValue()) {
 			slot = Inv.findInHotbar(player, s -> s.isOf(Items.TOTEM_OF_UNDYING));

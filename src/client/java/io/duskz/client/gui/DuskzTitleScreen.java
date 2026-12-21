@@ -5,11 +5,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.GameOptionsScreen;
+import net.minecraft.client.gui.screen.option.GameOptionsScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen;
 import net.minecraft.client.gui.screen.world.SelectWorldScreen;
-import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.gui.Click;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import io.duskz.client.core.ConfigManager;
@@ -284,12 +284,12 @@ public class DuskzTitleScreen extends Screen {
 		return 1.0f - (1.0f - f) * (1.0f - f);
 	}
 
-	public boolean mouseClicked(MouseButtonEvent event, boolean doubled) {
-		if (event == null || event.buttonInfo() == null || event.buttonInfo().button() != 0) {
+	public boolean mouseClicked(Click click, boolean doubled) {
+		if (click == null || click.button() != 0 || this.client == null) {
 			return false;
 		}
-		double mx = event.x();
-		double my = event.y();
+		double mx = this.client.mouse.getX();
+		double my = this.client.mouse.getY();
 		int x = menuX();
 		int w = menuButtonWidth();
 		int h = menuButtonHeight();

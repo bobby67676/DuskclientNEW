@@ -1,6 +1,6 @@
 package io.duskz.client.module.player;
 
-import net.minecraft.component.DataComponents;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.EquippableComponent;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.Items;
@@ -35,7 +35,7 @@ public class ElytraSwapModule extends Module {
 				if (s.isEmpty()) {
 					continue;
 				}
-				EquippableComponent eq = s.get(DataComponents.EQUIPPABLE);
+				EquippableComponent eq = s.get(DataComponentTypes.EQUIPPABLE);
 				if (eq != null && eq.getSlot() == EquipmentSlot.CHEST) {
 					target = i;
 					break;

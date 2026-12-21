@@ -31,8 +31,9 @@ public class AutoMendModule extends Module {
 
 	static boolean hasMending(ItemStack stack) {
 		try {
-			for (RegistryEntry<Enchantment> entry : stack.getEnchantments().getEnchantmentEntries()) {
-				if (entry.getKey().map(k -> k.getValue().getPath().equals("mending")).orElse(false)) {
+			for (var entry : stack.getEnchantments().getEnchantmentEntries()) {
+				RegistryEntry<Enchantment> enchantment = entry.getKey();
+				if (enchantment.getKey().map(k -> k.getValue().getPath().equals("mending")).orElse(false)) {
 					return true;
 				}
 			}

@@ -3,7 +3,7 @@ package io.duskz.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -131,7 +131,7 @@ public final class DuskzClient implements ClientModInitializer {
 		LOGGER.info("{} v{} loaded ({} modules)", NAME, VERSION, manager.getModules().size());
 	}
 
-	private static final Class<?>[] HUD_DEFAULTS = {
+	private static final Class<? extends Module>[] HUD_DEFAULTS = {
 		WatermarkModule.class, StatsModule.class, CoordinatesModule.class,
 		ArrayListModule.class, KeybindsModule.class, TargetHudModule.class,
 		PotionsModule.class, ArmorModule.class, DynamicIslandModule.class

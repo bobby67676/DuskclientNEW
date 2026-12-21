@@ -35,7 +35,7 @@ jobs:
             {
               echo "# CI build errors (run $GITHUB_RUN_ID, $(date -u +%FT%TZ))"
               echo '## error lines'
-              grep -E "error:|FAILED|What went wrong|Could not|Exception|Caused by" build-output.txt | head -250
+              grep -E -A3 "error:" build-output.txt | head -600
               echo '## tail'
               tail -120 build-output.txt
             } > docs/ci-errors.txt

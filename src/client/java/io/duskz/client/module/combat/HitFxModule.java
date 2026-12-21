@@ -67,7 +67,7 @@ public class HitFxModule extends Module {
 			double vz = (rnd.nextDouble() - 0.5) * 2.0 * this.spread.getValue() * this.speed.getValue() * 3.0;
 			double vy = (rnd.nextDouble() * this.upwardBias.getValue() + 0.2) * this.speed.getValue() * 3.0
 				- this.gravity.getValue();
-			Mc.world().addParticle(effect,
+			Mc.mc().particleManager.addParticle(effect,
 				center.x + (rnd.nextDouble() - 0.5) * 0.6,
 				center.y + (rnd.nextDouble() - 0.5) * 0.6,
 				center.z + (rnd.nextDouble() - 0.5) * 0.6,
