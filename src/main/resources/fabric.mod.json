@@ -3,7 +3,7 @@
 	"id": "duskz",
 	"version": "${version}",
 	"name": "DuskZ Client",
-	"description": "DuskZ Client v0.4.0 — a PvP-focused Fabric client for Minecraft 1.21.11. Modules ported from the Mochi and Anubis client sources (see docs/MODULES.md).",
+	"description": "DuskZ Client v0.4.1 — a PvP-focused Fabric client for Minecraft 1.21.11. Modules ported from the Mochi and Anubis client sources (see docs/MODULES.md).",
 	"authors": [
 		"DuskZ Client Team"
 	],

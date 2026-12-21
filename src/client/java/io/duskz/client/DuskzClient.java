@@ -17,13 +17,13 @@ import io.duskz.client.module.player.*;
 import io.duskz.client.module.render.*;
 
 /**
- * DuskZ Client entrypoint (v0.4.0). Registers every ported module, the HUD
+ * DuskZ Client entrypoint (v0.4.1). Registers every ported module, the HUD
  * overlay, commands and lifecycle hooks exactly once.
  */
 public final class DuskzClient implements ClientModInitializer {
 	public static final String MOD_ID = "duskz";
 	public static final String NAME = "DuskZ Client";
-	public static final String VERSION = "0.4.0";
+	public static final String VERSION = "0.4.1";
 	public static final Logger LOGGER = LoggerFactory.getLogger("DuskZ");
 
 	private boolean initialized;

@@ -1,0 +1,26 @@
+DuskZ Client v0.4.1 - crash compatibility notes
+
+Target: Minecraft Java 1.21.11, Fabric, Java 21.
+
+The supplied v0.4.0 source tree does not contain or register the legacy
+MinecraftClientAccessor reported by the user's crash log. The active mixin
+configuration registers InteractionManagerAccessor, which targets
+ClientPlayerInteractionManager, and NoBreakDelayModule accesses that accessor
+through MinecraftClient.interactionManager.
+
+The old crash signature was:
+InvalidAccessorException: no candidate field_1770:I in net.minecraft.class_310
+for MinecraftClientAccessor#getBlockBreakingCooldown.
+
+This package is versioned 0.4.1 so it can be distinguished from the old
+0.4.0 JAR. No unrelated modules or GUI code were intentionally changed.
+
+IMPORTANT: A Gradle build could not be completed in this environment because
+the Gradle wrapper distribution host (services.gradle.org) was unreachable.
+Therefore this is a source package, not a verified compiled JAR. Build with
+Java 21 using ./gradlew build (Windows: gradlew.bat build), then test the
+resulting build/libs/duskz-client-0.4.1.jar in Minecraft 1.21.11.
+
+UPDATE: This package has now been compiled and published via
+GitHub Actions (see the v0.4.1 release on GitHub) as
+duskz-client-0.4.1.jar.
