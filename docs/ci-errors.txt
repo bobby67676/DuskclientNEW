@@ -1,97 +1,34 @@
-# CI build errors (run 50785749456, 2026-12-21T11:02:10Z)
+# CI build errors (run 50786171937, 2026-12-21T11:04:54Z)
 ## error lines
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Mc.java:9: error: package net.minecraft.client.resources.sounds does not exist
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-                                            ^
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ReBuffNotifierModule.java:4: error: package net.minecraft.client.resources.sounds does not exist
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-                                            ^
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Mc.java:70: error: cannot find symbol
-		client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, p, v));
-		                              ^
-  symbol:   variable SimpleSoundInstance
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:261: error: cannot find symbol
+			if (textures != null && textures.texture() != null) {
+			                                ^
+  symbol:   method texture()
 --
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:154: error: cannot find symbol
-		Mc.mc().interactionManager.onSlotClick(player.currentScreenHandler.syncId, screenSlot, 0, SlotActionType.PICKUP, player);
-		                          ^
-  symbol:   method onSlotClick(int,int,int,SlotActionType,ClientPlayerEntity)
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:262: error: cannot find symbol
+				this.skinTexture = textures.texture();
+				                           ^
+  symbol:   method texture()
 --
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:260: error: cannot find symbol
-			var textures = client.getSkinProvider().getPlayerSkinTextures(profile);
-			                                       ^
-  symbol:   method getPlayerSkinTextures(GameProfile)
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:261: error: cannot find symbol
+  			if (textures != null && textures.texture() != null) {
+  			                                ^
+    symbol:   method texture()
 --
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ReBuffNotifierModule.java:57: error: cannot find symbol
-			Mc.mc().getSoundManager().play(SimpleSoundInstance.forUI(
-			                               ^
-  symbol:   variable SimpleSoundInstance
+  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:262: error: cannot find symbol
+  				this.skinTexture = textures.texture();
+  				                           ^
+    symbol:   method texture()
 --
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/ArrayListModule.java:41: error: cannot find symbol
-			if (m.isEnabled() && !(m instanceof ClickGuiModuleMarker)) {
-			                                    ^
-  symbol:   class ClickGuiModuleMarker
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:261: error: cannot find symbol
+			if (textures != null && textures.texture() != null) {
+			                                ^
+  symbol:   method texture()
 --
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Mc.java:9: error: package net.minecraft.client.resources.sounds does not exist
-  import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-                                              ^
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ReBuffNotifierModule.java:4: error: package net.minecraft.client.resources.sounds does not exist
-  import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-                                              ^
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Mc.java:70: error: cannot find symbol
-  		client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, p, v));
-  		                              ^
-    symbol:   variable SimpleSoundInstance
---
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:154: error: cannot find symbol
-  		Mc.mc().interactionManager.onSlotClick(player.currentScreenHandler.syncId, screenSlot, 0, SlotActionType.PICKUP, player);
-  		                          ^
-    symbol:   method onSlotClick(int,int,int,SlotActionType,ClientPlayerEntity)
---
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:260: error: cannot find symbol
-  			var textures = client.getSkinProvider().getPlayerSkinTextures(profile);
-  			                                       ^
-    symbol:   method getPlayerSkinTextures(GameProfile)
---
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ReBuffNotifierModule.java:57: error: cannot find symbol
-  			Mc.mc().getSoundManager().play(SimpleSoundInstance.forUI(
-  			                               ^
-    symbol:   variable SimpleSoundInstance
---
-  /home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/ArrayListModule.java:41: error: cannot find symbol
-  			if (m.isEnabled() && !(m instanceof ClickGuiModuleMarker)) {
-  			                                    ^
-    symbol:   class ClickGuiModuleMarker
---
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Mc.java:9: error: package net.minecraft.client.resources.sounds does not exist
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-                                            ^
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ReBuffNotifierModule.java:4: error: package net.minecraft.client.resources.sounds does not exist
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-                                            ^
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Mc.java:70: error: cannot find symbol
-		client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, p, v));
-		                              ^
-  symbol:   variable SimpleSoundInstance
---
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/util/Inv.java:154: error: cannot find symbol
-		Mc.mc().interactionManager.onSlotClick(player.currentScreenHandler.syncId, screenSlot, 0, SlotActionType.PICKUP, player);
-		                          ^
-  symbol:   method onSlotClick(int,int,int,SlotActionType,ClientPlayerEntity)
---
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:260: error: cannot find symbol
-			var textures = client.getSkinProvider().getPlayerSkinTextures(profile);
-			                                       ^
-  symbol:   method getPlayerSkinTextures(GameProfile)
---
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/player/ReBuffNotifierModule.java:57: error: cannot find symbol
-			Mc.mc().getSoundManager().play(SimpleSoundInstance.forUI(
-			                               ^
-  symbol:   variable SimpleSoundInstance
---
-/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/module/render/ArrayListModule.java:41: error: cannot find symbol
-			if (m.isEnabled() && !(m instanceof ClickGuiModuleMarker)) {
-			                                    ^
-  symbol:   class ClickGuiModuleMarker
+/home/runner/work/DuskclientNEW/DuskclientNEW/src/client/java/io/duskz/client/gui/DuskzTitleScreen.java:262: error: cannot find symbol
+				this.skinTexture = textures.texture();
+				                           ^
+  symbol:   method texture()
 ## tail
 	at org.gradle.api.internal.tasks.compile.incremental.IncrementalResultStoringCompiler.execute(IncrementalResultStoringCompiler.java:52)
 	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler$CompileOperation.call(CompileJavaBuildOperationReportingCompiler.java:78)
@@ -211,5 +148,5 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 	... 55 more
 
 
-BUILD FAILED in 1m 41s
+BUILD FAILED in 2m
 2 actionable tasks: 2 executed
