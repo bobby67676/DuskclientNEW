@@ -18,6 +18,8 @@ Everything in here is original DuskZ code — the jar is built by GitHub Actions
 
 Module states are saved to `.minecraft/config/duskz.json`.
 
+![DuskZ click GUI](docs/click-gui.png)
+
 ## Download
 
 **[Download the latest release](https://github.com/bobby67676/DuskclientNEW/releases/latest)** – grab `duskz-client-1.0.0.jar`.
