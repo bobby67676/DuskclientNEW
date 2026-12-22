@@ -2,12 +2,19 @@ package com.duskz.module;
 
 import com.duskz.DuskZClient;
 
-/** Hold the zoom key to zoom the camera in. */
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.OptionInstance;
+
+/**
+ * Hold the zoom key to zoom in. The zoom is applied to the game's own field of view
+ * option, so it needs no mixins and always works in the normal game.
+ */
 public class ZoomModule extends Module {
-	private static final float TARGET_FOV = 0.32F;
-	private static float current = 1.0F;
-	private static boolean zooming;
-	private static boolean mixinApplied;
+	private static final float TARGET = 0.32F;
+
+	private int savedFov = -1;
+	private float current = 1.0F;
 
 	public ZoomModule() {
 		super("Zoom", "Hold the zoom key (C by default) to zoom the camera");
@@ -15,27 +22,40 @@ public class ZoomModule extends Module {
 
 	@Override
 	public void tick() {
-		zooming = DuskZClient.getZoomKey() != null && DuskZClient.getZoomKey().isDown();
+		Minecraft minecraft = Minecraft.getInstance();
+		KeyMapping key = DuskZClient.getZoomKey();
+
+		if (key == null) {
+			return;
+		}
+
+		OptionInstance<Integer> fov = minecraft.options.fov();
+
+		if (key.isDown()) {
+			if (this.savedFov < 0) {
+				this.savedFov = fov.get();
+			}
+
+			this.current += (TARGET - this.current) * 0.5F;
+
+			if (this.current - TARGET < 0.02F) {
+				this.current = TARGET;
+			}
+
+			fov.set(Math.max(1, Math.round(this.savedFov * this.current)));
+		} else if (this.savedFov >= 0) {
+			fov.set(this.savedFov);
+			this.savedFov = -1;
+			this.current = 1.0F;
+		}
 	}
 
 	@Override
 	protected void onDisable() {
-		zooming = false;
-	}
-
-	/** Set by the camera mixin the first time the field of view is calculated. */
-	public static void markMixinApplied() {
-		mixinApplied = true;
-	}
-
-	public static boolean isMixinApplied() {
-		return mixinApplied;
-	}
-
-	/** Called from the Camera mixin for every rendered frame. */
-	public static float modifyFov(float fov) {
-		float target = zooming ? TARGET_FOV : 1.0F;
-		current += (target - current) * 0.4F;
-		return fov * current;
+		if (this.savedFov >= 0) {
+			Minecraft.getInstance().options.fov().set(this.savedFov);
+			this.savedFov = -1;
+			this.current = 1.0F;
+		}
 	}
 }

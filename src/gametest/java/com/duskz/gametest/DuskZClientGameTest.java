@@ -1,17 +1,17 @@
 package com.duskz.gametest;
 
+import com.duskz.DuskZClient;
 import com.duskz.config.Config;
 import com.duskz.gui.ClickGuiScreen;
 import com.duskz.module.ModuleManager;
-import com.duskz.module.ZoomModule;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.client.gui.screens.TitleScreen;
 
 /**
- * Runs a real client in CI: checks that the mod boots, that the zoom mixin applied to
- * the game, that the click GUI renders and that the config round trips.
+ * Runs a real client in CI: checks that the mod boots, that zoom changes and restores the
+ * field of view, that the click GUI renders and that the config round trips.
  */
 public class DuskZClientGameTest implements FabricClientGameTest {
 	@Override
@@ -20,10 +20,7 @@ public class DuskZClientGameTest implements FabricClientGameTest {
 		context.waitTicks(10);
 		context.takeScreenshot("duskz_title");
 
-		// The title screen panorama renders the world camera, so the zoom mixin has already run.
-		if (!ZoomModule.isMixinApplied()) {
-			throw new AssertionError("CameraMixin did not apply: the Camera#calculateFov injection target is wrong");
-		}
+		testZoom(context);
 
 		context.setScreen(() -> ClickGuiScreen.getInstance());
 		context.waitTicks(5);
@@ -43,5 +40,29 @@ public class DuskZClientGameTest implements FabricClientGameTest {
 
 		context.setScreen(() -> null);
 		context.waitTicks(2);
+	}
+
+	private void testZoom(ClientGameTestContext context) {
+		context.runOnClient(client -> ModuleManager.setAllEnabled(true));
+		context.waitTicks(2);
+
+		int normalFov = context.computeOnClient(client -> client.options.fov().get());
+
+		context.getInput().holdKey(DuskZClient.getZoomKey());
+		context.waitTicks(6);
+		int zoomedFov = context.computeOnClient(client -> client.options.fov().get());
+		context.takeScreenshot("duskz_zoomed");
+
+		context.getInput().releaseKey(DuskZClient.getZoomKey());
+		context.waitTicks(6);
+		int restoredFov = context.computeOnClient(client -> client.options.fov().get());
+
+		if (zoomedFov >= normalFov) {
+			throw new AssertionError("Zoom did not reduce the field of view: " + normalFov + " -> " + zoomedFov);
+		}
+
+		if (restoredFov != normalFov) {
+			throw new AssertionError("Zoom did not restore the field of view: " + normalFov + " -> " + restoredFov);
+		}
 	}
 }
