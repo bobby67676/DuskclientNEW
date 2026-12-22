@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "duskz-gametest",
+	"version": "1.0.0",
+	"name": "DuskZ Client Game Tests",
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"com.duskz.gametest.DuskZClientGameTest"
+		]
+	}
+}

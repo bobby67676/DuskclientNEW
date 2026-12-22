@@ -1,0 +1,39 @@
+package com.duskz.gametest;
+
+import com.duskz.gui.ClickGuiScreen;
+import com.duskz.module.ModuleManager;
+
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.gui.screens.TitleScreen;
+
+/**
+ * Starts a real client, loads a world and opens the click GUI so CI catches crashes
+ * in the HUD, the GUI and the mixins.
+ */
+public class DuskZClientGameTest implements FabricClientGameTest {
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		context.waitForScreen(TitleScreen.class);
+		context.runOnClient(client -> ModuleManager.setAllEnabled(true));
+		context.waitTicks(5);
+
+		try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
+			singleplayer.getClientWorld().waitForChunksRender();
+			context.waitTicks(40);
+			context.takeScreenshot("duskz_hud");
+		}
+
+		context.setScreen(() -> ClickGuiScreen.getInstance());
+		context.waitTicks(5);
+		context.takeScreenshot("duskz_clickgui");
+
+		context.runOnClient(client -> {
+			ModuleManager.getModules().get(0).toggle();
+			ModuleManager.getModules().get(0).toggle();
+		});
+		context.waitTicks(2);
+		context.takeScreenshot("duskz_clickgui_toggled");
+	}
+}
