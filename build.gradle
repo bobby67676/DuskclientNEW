@@ -1,0 +1,76 @@
+plugins {
+	id 'fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.version
+group = project.group
+
+base {
+	archivesName = 'duskz-client'
+}
+
+repositories {
+	// Loom adds the Minecraft / Fabric repositories automatically.
+}
+
+loom {
+	// Client game tests used by CI (./gradlew runClientGameTest)
+	fabricApi {
+		configureTests {
+			createSourceSet = true
+			modId = 'duskz-gametest'
+			enableGameTests = false
+			enableClientGameTests = true
+			eula = true
+			username = 'Player0'
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	inputs.property "version", project.version
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version
+	}
+}
+
+// The client game test needs a virtual display on CI.
+tasks.configureEach { task ->
+	if (task.name == 'runClientGameTest' && task.hasProperty('useXvfb')) {
+		task.useXvfb.set(true)
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_duskz" }
+	}
+	// The client game test mod is only used by CI, keep it out of the release jar.
+	exclude 'com/duskz/gametest/**'
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+}
