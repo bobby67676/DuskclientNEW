@@ -18,21 +18,27 @@ Everything in here is original DuskZ code — the jar is built by GitHub Actions
 
 Module states are saved to `.minecraft/config/duskz.json`.
 
+## Download
+
+**[Download the latest release](https://github.com/bobby67676/DuskclientNEW/releases/latest)** – grab `duskz-client-1.0.0.jar`.
+
 ## Install
 
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for Minecraft **1.21.11**.
 2. Drop [Fabric API](https://modrinth.com/mod/fabric-api) (0.141.7+1.21.11 or newer) into `.minecraft/mods`.
-3. Download `duskz-client-1.0.0.jar` from the **Actions** tab (latest green run → `duskz-client-jar`) and put it in `.minecraft/mods`.
-4. Start the game with the Fabric 1.21.11 profile.
+3. Put `duskz-client-1.0.0.jar` in `.minecraft/mods`.
+4. Start the game with the Fabric 1.21.11 profile, then press **Right Shift** in game.
 
 ## Build it on GitHub
 
 Every push runs [`.github/workflows/build.yml`](.github/workflows/build.yml):
 
 * **Build jar** — sets up JDK 21, runs `./gradlew build`, uploads `build/libs/*.jar` as the `duskz-client-jar` artifact.
-* **Client game test** — launches a real Minecraft client on Xvfb, loads a single player world, enables every
-  HUD module, opens the click GUI and stores screenshots as the `client-test-screenshots` artifact. This catches
-  HUD, GUI and mixin crashes that a plain compile would miss.
+* **Client game test** — launches a real Minecraft client on Xvfb with software OpenGL, then asserts that zoom
+  changes and restores the field of view, opens the click GUI, toggles a module and round trips the config.
+  Screenshots land in the `client-test-screenshots` artifact. (Automated world generation is too slow on the CI
+  runner, so the in game HUD itself is not screenshotted there.)
+* **Release jar** — pushing a `v*` tag attaches the built jar to a GitHub release.
 
 To grab a build: open the repo → **Actions** → pick a run → **Artifacts** → `duskz-client-jar`.
 
@@ -52,9 +58,8 @@ src/main/java/com/duskz/
   config/Config.java        config/duskz.json load + save
   gui/ClickGuiScreen.java   the click GUI
   hud/HudOverlay.java       lays out the enabled HUD modules
-  module/                   Module, HudModule, ModuleManager, ZoomModule
+  module/                   Module, HudModule, ModuleManager, ZoomModule (vanilla FOV based)
   module/hud/               Watermark, FPS, Coordinates, Status, Keystrokes, Held Item
-  mixin/CameraMixin.java    applies the zoom factor to the camera FOV
   util/Draw.java            shared purple theme helpers
 src/gametest/java/          client game test used by CI
 ```
