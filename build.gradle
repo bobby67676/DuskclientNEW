@@ -42,11 +42,10 @@ processResources {
 	}
 }
 
-afterEvaluate {
-	tasks.matching { it.name == 'runClientGameTest' }.configureEach {
-		if (it.hasProperty('useXvfb')) {
-			it.useXvfb.set(true)
-		}
+// The client game test needs a virtual display on CI.
+tasks.configureEach { task ->
+	if (task.name == 'runClientGameTest' && task.hasProperty('useXvfb')) {
+		task.useXvfb.set(true)
 	}
 }
 

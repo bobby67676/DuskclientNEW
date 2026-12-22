@@ -71,11 +71,14 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
+      - name: Install Xvfb
+        run: sudo apt-get update && sudo apt-get install -y xvfb
+
       - name: Run the client and screenshot the HUD / click GUI
         shell: bash
         run: |
           set -o pipefail
-          ./gradlew runClientGameTest --stacktrace 2>&1 | tee client-test.log
+          xvfb-run -a ./gradlew runClientGameTest --stacktrace 2>&1 | tee client-test.log
 
       - name: Upload screenshots
         if: always()
