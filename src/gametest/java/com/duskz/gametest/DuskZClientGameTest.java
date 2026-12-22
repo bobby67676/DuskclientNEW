@@ -43,19 +43,24 @@ public class DuskZClientGameTest implements FabricClientGameTest {
 	}
 
 	private void testZoom(ClientGameTestContext context) {
-		context.runOnClient(client -> ModuleManager.setAllEnabled(true));
+		ZoomModule zoom = context.computeOnClient(client -> ModuleManager.get(ZoomModule.class));
+
+		context.runOnClient(client -> {
+			ModuleManager.setAllEnabled(true);
+			// Disable the module itself so its tick does not fight the direct calls below.
+			zoom.setEnabled(false);
+		});
 		context.waitTicks(2);
 
 		int normalFov = context.computeOnClient(client -> client.options.fov().get());
 
-		ZoomModule zoom = context.computeOnClient(client -> ModuleManager.get(ZoomModule.class));
 		context.runOnClient(client -> zoom.applyZoom(true));
-		context.waitTicks(6);
+		context.waitTicks(2);
 		int zoomedFov = context.computeOnClient(client -> client.options.fov().get());
 		context.takeScreenshot("duskz_zoomed");
 
 		context.runOnClient(client -> zoom.applyZoom(false));
-		context.waitTicks(6);
+		context.waitTicks(2);
 		int restoredFov = context.computeOnClient(client -> client.options.fov().get());
 
 		if (zoomedFov >= normalFov) {
@@ -65,5 +70,8 @@ public class DuskZClientGameTest implements FabricClientGameTest {
 		if (restoredFov != normalFov) {
 			throw new AssertionError("Zoom did not restore the field of view: " + normalFov + " -> " + restoredFov);
 		}
+
+		context.runOnClient(client -> zoom.setEnabled(true));
+		context.waitTicks(2);
 	}
 }
