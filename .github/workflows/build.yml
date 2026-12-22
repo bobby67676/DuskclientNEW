@@ -93,3 +93,36 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash .github/scripts/ci-publish.sh client-test client-test.log build/run/clientGameTest/screenshots
+
+  release:
+    name: Release jar
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Build
+        run: ./gradlew build --stacktrace
+
+      - name: Create GitHub release with the jar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" build/libs/*.jar \
+            --title "DuskZ Client ${GITHUB_REF_NAME}" \
+            --notes "DuskZ Client ${GITHUB_REF_NAME} for Minecraft 1.21.11 (Fabric). Put the jar in .minecraft/mods together with Fabric API 0.141.7+1.21.11 or newer." \
+            --latest
