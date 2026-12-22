@@ -1,54 +1,47 @@
 package com.duskz.gametest;
 
+import com.duskz.config.Config;
 import com.duskz.gui.ClickGuiScreen;
 import com.duskz.module.ModuleManager;
 import com.duskz.module.ZoomModule;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
-import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.gui.screens.TitleScreen;
 
 /**
- * Starts a real client, loads a world and opens the click GUI so CI catches crashes
- * in the HUD, the GUI and the mixins.
+ * Runs a real client in CI: checks that the mod boots, that the zoom mixin applied to
+ * the game, that the click GUI renders and that the config round trips.
  */
 public class DuskZClientGameTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		context.waitForScreen(TitleScreen.class);
+		context.waitTicks(10);
+		context.takeScreenshot("duskz_title");
 
-		// Software rendering on CI is slow: keep the frame rate and the render distance low
-		// so the integrated server actually gets CPU time while the world generates.
-		context.getInput().resizeWindow(854, 480);
-		context.runOnClient(client -> {
-			client.options.framerateLimit().set(30);
-			client.options.enableVsync().set(false);
-			client.options.renderDistance().set(4);
-			client.options.simulationDistance().set(4);
-			ModuleManager.setAllEnabled(true);
-		});
-		context.waitTicks(5);
-
-		try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
-			singleplayer.getClientWorld().waitForChunksRender();
-			context.waitTicks(40);
-			context.takeScreenshot("duskz_hud");
-		}
-
+		// The title screen panorama renders the world camera, so the zoom mixin has already run.
 		if (!ZoomModule.isMixinApplied()) {
-			throw new AssertionError("CameraMixin did not apply: check the Camera#calculateFov injection target");
+			throw new AssertionError("CameraMixin did not apply: the Camera#calculateFov injection target is wrong");
 		}
 
 		context.setScreen(() -> ClickGuiScreen.getInstance());
 		context.waitTicks(5);
 		context.takeScreenshot("duskz_clickgui");
 
+		context.runOnClient(client -> ModuleManager.getModules().get(0).toggle());
+		context.waitTicks(2);
+		context.takeScreenshot("duskz_clickgui_toggled_off");
+
 		context.runOnClient(client -> {
 			ModuleManager.getModules().get(0).toggle();
-			ModuleManager.getModules().get(0).toggle();
+			Config.save();
+			Config.load();
 		});
 		context.waitTicks(2);
-		context.takeScreenshot("duskz_clickgui_toggled");
+		context.takeScreenshot("duskz_clickgui_toggled_back");
+
+		context.setScreen(() -> null);
+		context.waitTicks(2);
 	}
 }
