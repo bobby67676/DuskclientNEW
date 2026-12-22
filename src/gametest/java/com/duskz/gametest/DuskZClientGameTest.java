@@ -17,7 +17,17 @@ public class DuskZClientGameTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		context.waitForScreen(TitleScreen.class);
-		context.runOnClient(client -> ModuleManager.setAllEnabled(true));
+
+		// Software rendering on CI is slow: keep the frame rate and the render distance low
+		// so the integrated server actually gets CPU time while the world generates.
+		context.getInput().resizeWindow(854, 480);
+		context.runOnClient(client -> {
+			client.options.framerateLimit().set(30);
+			client.options.enableVsync().set(false);
+			client.options.renderDistance().set(4);
+			client.options.simulationDistance().set(4);
+			ModuleManager.setAllEnabled(true);
+		});
 		context.waitTicks(5);
 
 		try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
