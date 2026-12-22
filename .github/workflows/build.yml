@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -32,7 +32,10 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build
-        run: ./gradlew build --stacktrace
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew build --stacktrace 2>&1 | tee build.log
 
       - name: Upload jar
         uses: actions/upload-artifact@v4
@@ -40,6 +43,14 @@ jobs:
           name: duskz-client-jar
           path: build/libs/*.jar
           if-no-files-found: error
+
+      - name: Publish build log
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls -la build/libs/ > libs.txt 2>&1 || true
+          bash .github/scripts/ci-publish.sh build build.log libs.txt
 
   client-test:
     name: Client game test
@@ -61,7 +72,10 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Run the client and screenshot the HUD / click GUI
-        run: ./gradlew runClientGameTest --stacktrace
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew runClientGameTest --stacktrace 2>&1 | tee client-test.log
 
       - name: Upload screenshots
         if: always()
@@ -70,3 +84,9 @@ jobs:
           name: client-test-screenshots
           path: build/run/clientGameTest/screenshots/
           if-no-files-found: ignore
+
+      - name: Publish test log and screenshots
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/ci-publish.sh client-test client-test.log build/run/clientGameTest/screenshots
