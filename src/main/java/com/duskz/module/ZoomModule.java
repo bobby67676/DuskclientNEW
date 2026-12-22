@@ -22,16 +22,18 @@ public class ZoomModule extends Module {
 
 	@Override
 	public void tick() {
-		Minecraft minecraft = Minecraft.getInstance();
 		KeyMapping key = DuskZClient.getZoomKey();
+		this.applyZoom(key != null && key.isDown());
+	}
 
-		if (key == null) {
-			return;
-		}
-
+	/**
+	 * Applies (or releases) the zoom. Called every tick with the state of the zoom key.
+	 */
+	public void applyZoom(boolean zooming) {
+		Minecraft minecraft = Minecraft.getInstance();
 		OptionInstance<Integer> fov = minecraft.options.fov();
 
-		if (key.isDown()) {
+		if (zooming) {
 			if (this.savedFov < 0) {
 				this.savedFov = fov.get();
 			}

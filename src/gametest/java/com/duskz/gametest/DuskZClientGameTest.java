@@ -1,9 +1,9 @@
 package com.duskz.gametest;
 
-import com.duskz.DuskZClient;
 import com.duskz.config.Config;
 import com.duskz.gui.ClickGuiScreen;
 import com.duskz.module.ModuleManager;
+import com.duskz.module.ZoomModule;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -48,12 +48,13 @@ public class DuskZClientGameTest implements FabricClientGameTest {
 
 		int normalFov = context.computeOnClient(client -> client.options.fov().get());
 
-		context.getInput().holdKey(DuskZClient.getZoomKey());
+		ZoomModule zoom = context.computeOnClient(client -> ModuleManager.get(ZoomModule.class));
+		context.runOnClient(client -> zoom.applyZoom(true));
 		context.waitTicks(6);
 		int zoomedFov = context.computeOnClient(client -> client.options.fov().get());
 		context.takeScreenshot("duskz_zoomed");
 
-		context.getInput().releaseKey(DuskZClient.getZoomKey());
+		context.runOnClient(client -> zoom.applyZoom(false));
 		context.waitTicks(6);
 		int restoredFov = context.computeOnClient(client -> client.options.fov().get());
 

@@ -63,6 +63,16 @@ public final class ModuleManager {
 		}
 	}
 
+	public static <T extends Module> T get(Class<T> type) {
+		for (Module module : MODULES) {
+			if (type.isInstance(module)) {
+				return type.cast(module);
+			}
+		}
+
+		return null;
+	}
+
 	public static void setAllEnabled(boolean enabled) {
 		for (Module module : MODULES) {
 			module.setEnabled(enabled);
