@@ -19,7 +19,7 @@ public class FpsModule extends HudModule {
 	}
 
 	private String value(Minecraft minecraft) {
-		return Integer.toString(minecraft.getWindow().getFramerate());
+		return Integer.toString(minecraft.getFps());
 	}
 
 	@Override

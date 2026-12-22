@@ -2,6 +2,7 @@ package com.duskz.gametest;
 
 import com.duskz.gui.ClickGuiScreen;
 import com.duskz.module.ModuleManager;
+import com.duskz.module.ZoomModule;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -23,6 +24,10 @@ public class DuskZClientGameTest implements FabricClientGameTest {
 			singleplayer.getClientWorld().waitForChunksRender();
 			context.waitTicks(40);
 			context.takeScreenshot("duskz_hud");
+		}
+
+		if (!ZoomModule.isMixinApplied()) {
+			throw new AssertionError("CameraMixin did not apply: check the Camera#calculateFov injection target");
 		}
 
 		context.setScreen(() -> ClickGuiScreen.getInstance());

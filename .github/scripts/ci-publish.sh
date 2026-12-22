@@ -9,7 +9,8 @@ label="$1"; shift
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-git checkout -B ci-log
+branch="ci-log-${label}"
+git checkout -B "$branch"
 
 mkdir -p "ci-logs/${label}"
 for path in "$@"; do
@@ -26,4 +27,4 @@ if git diff --cached --quiet; then
 fi
 
 git commit -q -m "ci: ${label} (${GITHUB_SHA:-local})"
-git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-log
+git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"

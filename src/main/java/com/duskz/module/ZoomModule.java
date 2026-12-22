@@ -7,6 +7,7 @@ public class ZoomModule extends Module {
 	private static final float TARGET_FOV = 0.32F;
 	private static float current = 1.0F;
 	private static boolean zooming;
+	private static boolean mixinApplied;
 
 	public ZoomModule() {
 		super("Zoom", "Hold the zoom key (C by default) to zoom the camera");
@@ -20,6 +21,15 @@ public class ZoomModule extends Module {
 	@Override
 	protected void onDisable() {
 		zooming = false;
+	}
+
+	/** Set by the camera mixin the first time the field of view is calculated. */
+	public static void markMixinApplied() {
+		mixinApplied = true;
+	}
+
+	public static boolean isMixinApplied() {
+		return mixinApplied;
 	}
 
 	/** Called from the Camera mixin for every rendered frame. */
