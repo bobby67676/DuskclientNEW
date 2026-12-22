@@ -44,8 +44,8 @@ jobs:
           path: build/libs/*.jar
           if-no-files-found: error
 
-      - name: Publish build log
-        if: always()
+      - name: Publish build log on failure
+        if: failure()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -88,8 +88,8 @@ jobs:
           path: build/run/clientGameTest/screenshots/
           if-no-files-found: ignore
 
-      - name: Publish test log and screenshots
-        if: always()
+      - name: Publish test log and screenshots on failure
+        if: failure()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash .github/scripts/ci-publish.sh client-test client-test.log build/run/clientGameTest/screenshots
